@@ -1,0 +1,26 @@
+# Web
+fastapi>=0.115
+uvicorn[standard]>=0.32
+pydantic-settings>=2.6
+
+# 資料庫（直連 Supabase PostgreSQL + pgvector）
+asyncpg>=0.30
+pgvector>=0.3
+
+# 新聞蒐集
+feedparser>=6.0
+httpx>=0.27
+trafilatura>=2.0      # 摘要時暫時抓取全文（不存入資料庫）
+pyyaml>=6.0
+opencc>=1.1           # 簡體來源轉台灣正體
+
+# AI
+anthropic>=0.75
+# 先安裝 CPU 版 PyTorch（較小）：pip install torch --index-url https://download.pytorch.org/whl/cpu
+sentence-transformers>=3.3   # 載入 BAAI/bge-m3（首次使用會下載約 2.2GB 模型）
+
+# 認證（驗證 Supabase JWT）
+pyjwt[crypto]>=2.10
+
+# 測試
+pytest>=8.0

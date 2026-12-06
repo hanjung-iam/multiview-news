@@ -1,0 +1,146 @@
+# 新聞來源清單（RSS）
+# 原則：國內不同立場的媒體 + 國際媒體（中英文），以利同一事件的多方比較
+# 驗證：python scripts/check_feeds.py
+# category_hint：feed 若已是單一分類就填，綜合 feed 留空，交給 LLM 分類
+
+sources:
+  # ---------- 台灣（中文） ----------
+  - name: 中央社
+    feed_url: https://feeds.feedburner.com/rsscna/politics
+    homepage: https://www.cna.com.tw
+    language: zh
+    region: TW
+    category_hint: politics
+  - name: 中央社
+    feed_url: https://feeds.feedburner.com/rsscna/intworld
+    homepage: https://www.cna.com.tw
+    language: zh
+    region: TW
+    category_hint: international
+  - name: 中央社
+    feed_url: https://feeds.feedburner.com/rsscna/finance
+    homepage: https://www.cna.com.tw
+    language: zh
+    region: TW
+    category_hint: business
+  - name: 中央社
+    feed_url: https://feeds.feedburner.com/rsscna/technology
+    homepage: https://www.cna.com.tw
+    language: zh
+    region: TW
+    category_hint: technology
+  - name: 公視新聞
+    feed_url: https://news.pts.org.tw/xml/newsfeed.xml
+    homepage: https://news.pts.org.tw
+    language: zh
+    region: TW
+  - name: 自由時報
+    feed_url: https://news.ltn.com.tw/rss/politics.xml
+    homepage: https://news.ltn.com.tw
+    language: zh
+    region: TW
+    category_hint: politics
+  - name: 自由時報
+    feed_url: https://news.ltn.com.tw/rss/all.xml   # world.xml 回 403，改用綜合 feed
+    homepage: https://news.ltn.com.tw
+    language: zh
+    region: TW
+  - name: 自由時報
+    feed_url: https://news.ltn.com.tw/rss/business.xml
+    homepage: https://news.ltn.com.tw
+    language: zh
+    region: TW
+    category_hint: business
+  # 聯合新聞網主站 RSS 已失效（每篇皆無標題與連結），改用同報系的經濟日報
+  - name: 經濟日報
+    feed_url: https://money.udn.com/rssfeed/news/1001/5591
+    homepage: https://money.udn.com
+    language: zh
+    region: TW
+    category_hint: business
+  - name: 風傳媒
+    feed_url: https://www.storm.mg/api/getRss/channel_id/2
+    homepage: https://www.storm.mg
+    language: zh
+    region: TW
+  # 中時新聞網 RSS 對自動化存取回 403，尊重網站設定不納入
+  - name: ETtoday
+    feed_url: https://feeds.feedburner.com/ettoday/realtime
+    homepage: https://www.ettoday.net
+    language: zh
+    region: TW
+  - name: iThome
+    feed_url: https://www.ithome.com.tw/rss
+    homepage: https://www.ithome.com.tw
+    language: zh
+    region: TW
+    category_hint: technology
+
+  # ---------- 國際（中文） ----------
+  - name: BBC 中文
+    feed_url: https://feeds.bbci.co.uk/zhongwen/trad/rss.xml
+    homepage: https://www.bbc.com/zhongwen/trad
+    language: zh
+    region: INTL
+  - name: DW 中文
+    feed_url: https://rss.dw.com/rdf/rss-chi-all
+    homepage: https://www.dw.com/zh
+    language: zh
+    region: INTL
+    convert_s2t: true   # 簡體中文來源，入庫前轉為台灣正體
+
+  # ---------- 台灣（英文） ----------
+  - name: Taipei Times
+    feed_url: https://www.taipeitimes.com/xml/index.rss
+    homepage: https://www.taipeitimes.com
+    language: en
+    region: TW
+
+  # ---------- 國際（英文） ----------
+  - name: BBC News
+    feed_url: https://feeds.bbci.co.uk/news/world/rss.xml
+    homepage: https://www.bbc.com/news
+    language: en
+    region: INTL
+    category_hint: international
+  - name: BBC News
+    feed_url: https://feeds.bbci.co.uk/news/technology/rss.xml
+    homepage: https://www.bbc.com/news
+    language: en
+    region: INTL
+    category_hint: technology
+  - name: The Guardian
+    feed_url: https://www.theguardian.com/world/rss
+    homepage: https://www.theguardian.com
+    language: en
+    region: INTL
+    category_hint: international
+  - name: NPR
+    feed_url: https://feeds.npr.org/1001/rss.xml
+    homepage: https://www.npr.org
+    language: en
+    region: INTL
+  - name: Al Jazeera
+    feed_url: https://www.aljazeera.com/xml/rss/all.xml
+    homepage: https://www.aljazeera.com
+    language: en
+    region: INTL
+    category_hint: international
+  - name: CNBC
+    feed_url: https://www.cnbc.com/id/100003114/device/rss/rss.html
+    homepage: https://www.cnbc.com
+    language: en
+    region: INTL
+    category_hint: business
+  - name: TechCrunch
+    feed_url: https://techcrunch.com/feed/
+    homepage: https://techcrunch.com
+    language: en
+    region: INTL
+    category_hint: technology
+  - name: The Verge
+    feed_url: https://www.theverge.com/rss/index.xml
+    homepage: https://www.theverge.com
+    language: en
+    region: INTL
+    category_hint: technology
