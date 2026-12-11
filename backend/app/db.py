@@ -20,6 +20,7 @@ async def init_pool() -> None:
         max_size=5,
         init=_init_connection,
         statement_cache_size=0,  # 相容 Supabase pooler
+        max_inactive_connection_lifetime=30,  # 閒置連線可能被網路中斷，定期汰換
     )
 
 

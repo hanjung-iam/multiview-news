@@ -31,8 +31,20 @@ python -m venv .venv
 pip install -r requirements.txt
 copy .env.example .env          # 填入 Supabase 與 Anthropic 金鑰
 python scripts/check_feeds.py   # 檢查 RSS 來源
+python scripts/check_setup.py   # 檢查資料庫與 Claude API 連線
+python scripts/run_ingest.py    # 抓取新聞並產生向量
+python scripts/search.py "AI 晶片出口管制"   # 測試語意搜尋
+pytest                          # 執行測試
 uvicorn app.main:app --reload   # http://localhost:8000/docs
 ```
+
+PyTorch 建議先安裝 CPU 版（較小）：
+`pip install torch --index-url https://download.pytorch.org/whl/cpu`
+
+### 自動抓取（GitHub Actions）
+`.github/workflows/ingest.yml` 每天台灣時間 07:00、13:00、19:00 執行抓取與向量產生。
+需在 GitHub repo → **Settings → Secrets and variables → Actions → New repository secret**
+新增 `DATABASE_URL`（內容同 `backend/.env`）。也可在 **Actions** 頁面手動執行。
 
 ### 3. Frontend
 需要 Node.js 22 LTS 以上（D7 建立）。

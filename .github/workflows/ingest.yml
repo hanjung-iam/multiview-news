@@ -1,0 +1,47 @@
+name: Ingest news
+
+# 每天 3 次抓取 RSS 並產生向量（直接連線 Supabase，不經過後端 API）
+on:
+  schedule:
+    - cron: "0 23 * * *"  # 台灣 07:00
+    - cron: "0 5 * * *"   # 台灣 13:00
+    - cron: "0 11 * * *"  # 台灣 19:00
+  workflow_dispatch:       # 可在 GitHub Actions 頁面手動執行
+
+concurrency:
+  group: ingest
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+
+      - name: Cache embedding model (bge-m3, ~2.2GB)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-bge-m3-v1
+
+      - name: Fetch RSS and embed new articles
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          PYTHONUNBUFFERED: "1"
+          HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
+        run: python scripts/run_ingest.py --trigger cron
