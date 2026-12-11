@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
+from urllib.parse import urljoin
 
 import asyncpg
 import feedparser
@@ -27,6 +28,16 @@ class Source:
     region: str
     category_hint: str | None
     convert_s2t: bool
+    homepage: str | None = None
+    link_prefix: str | None = None
+
+    def absolute_url(self, link: str) -> str:
+        """部分 feed 提供相對連結，依來源設定補成完整網址。"""
+        if link.startswith(("http://", "https://")):
+            return link
+        if self.link_prefix:
+            return self.link_prefix.rstrip("/") + "/" + link.lstrip("/")
+        return urljoin(self.homepage or self.feed_url, link)
 
 
 @dataclass
@@ -70,6 +81,7 @@ async def sync_sources(conn: asyncpg.Connection) -> list[Source]:
                 id=source_id, name=e["name"], feed_url=e["feed_url"], language=e["language"],
                 region=e["region"], category_hint=e.get("category_hint"),
                 convert_s2t=bool(e.get("convert_s2t")),
+                homepage=e.get("homepage"), link_prefix=e.get("link_prefix"),
             ))
         await conn.execute(
             "update public.sources set is_active = false where not (feed_url = any($1::text[]))",
@@ -97,7 +109,7 @@ async def fetch_feed(client: httpx.AsyncClient, source: Source) -> list[ParsedAr
             title, description = _s2t().convert(title), _s2t().convert(description)
         articles.append(ParsedArticle(
             source=source,
-            url=normalize_url(link),
+            url=normalize_url(source.absolute_url(link)),
             guid=entry.get("id"),
             title=title,
             description=description,

@@ -63,6 +63,7 @@ sources:
     homepage: https://www.storm.mg
     language: zh
     region: TW
+    link_prefix: https://www.storm.mg/article   # feed 的連結是相對路徑 /11190081
   # 中時新聞網 RSS 對自動化存取回 403，尊重網站設定不納入
   - name: ETtoday
     feed_url: https://feeds.feedburner.com/ettoday/realtime

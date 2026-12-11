@@ -39,6 +39,23 @@ def test_parse_published_rejects_bad_dates():
     assert parse_published({"published": future}, TW_TZ) <= datetime.now(timezone.utc)
 
 
+def test_absolute_url_for_relative_links():
+    from app.ingest.feeds import Source
+    storm = Source(1, "風傳媒", "https://www.storm.mg/api/getRss/channel_id/2", "zh", "TW", None,
+                   False, "https://www.storm.mg", "https://www.storm.mg/article")
+    assert storm.absolute_url("/11190081?utm_source=rss") == \
+        "https://www.storm.mg/article/11190081?utm_source=rss"
+    assert storm.absolute_url("https://other.com/a") == "https://other.com/a"
+    plain = Source(2, "x", "https://x.com/rss", "en", "INTL", None, False, "https://x.com")
+    assert plain.absolute_url("/news/1") == "https://x.com/news/1"
+
+
+def test_extract_image_from_description_html():
+    from app.ingest.normalize import extract_image
+    entry = {"summary": '<img src="https://img.example.com/a.jpg?w=1&amp;h=2">文字'}
+    assert extract_image(entry) == "https://img.example.com/a.jpg?w=1&h=2"
+
+
 def test_content_hash_ignores_case_and_spacing():
     assert content_hash("Hello  World", "desc") == content_hash("hello world", "DESC")
     assert content_hash("a", "b") != content_hash("a", "c")

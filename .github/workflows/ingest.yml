@@ -45,3 +45,12 @@ jobs:
           PYTHONUNBUFFERED: "1"
           HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
         run: python scripts/run_ingest.py --trigger cron
+
+      # 每次摘要的篇數由 repo 變數 AI_LIMIT_PER_RUN 控制（預設 10；設為 0 即停用，改為使用者點開時才摘要）
+      - name: AI summaries for new articles
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AI_LIMIT: ${{ vars.AI_LIMIT_PER_RUN || '10' }}
+          PYTHONUNBUFFERED: "1"
+        run: python scripts/run_ai.py --limit "$AI_LIMIT"

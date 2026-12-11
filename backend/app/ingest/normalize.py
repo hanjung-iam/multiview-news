@@ -17,6 +17,7 @@ _TRACKING_PARAMS = {
 
 _TAG_RE = re.compile(r"<[^>]+>")
 _WS_RE = re.compile(r"\s+")
+_IMG_RE = re.compile(r"""<img[^>]+src=["'](https?://[^"']+)["']""", re.IGNORECASE)
 
 
 def normalize_url(url: str) -> str:
@@ -69,7 +70,8 @@ def extract_image(entry: dict) -> str | None:
     for link in entry.get("links") or []:
         if link.get("rel") == "enclosure" and str(link.get("type", "")).startswith("image/"):
             return link.get("href")
-    return None
+    match = _IMG_RE.search(entry.get("summary") or "")  # 部分 feed 把圖片放在導言 HTML 裡
+    return html.unescape(match.group(1)) if match else None
 
 
 def content_hash(title: str, description: str) -> str:
