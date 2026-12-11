@@ -11,6 +11,7 @@ from pydantic import BaseModel, Field
 from app.ai.client import FALLBACK_BETA, get_client
 from app.ai.fulltext import fetch_fulltext
 from app.config import get_settings
+from app.embedding import article_text, embed_texts
 
 log = logging.getLogger(__name__)
 
@@ -123,7 +124,21 @@ async def _process_one(pool: asyncpg.Pool, row: asyncpg.Record) -> bool:
             "insert into public.article_entities (article_id, name, type) values ($1, $2, $3)",
             [(row["id"], name, etype) for name, etype in entities],
         )
+    await _reembed(pool, row, result.summary)
     return True
+
+
+async def _reembed(pool: asyncpg.Pool, row: asyncpg.Record, summary: str) -> None:
+    """以 標題＋導言＋繁中摘要 重新產生向量（見 app/embedding.py article_text）。失敗不影響摘要結果。"""
+    try:
+        text = article_text(row["title"], row["description"], summary)
+        vector = (await asyncio.to_thread(embed_texts, [text]))[0]
+        async with pool.acquire() as conn:
+            await conn.execute(
+                "update public.articles set embedding = $2 where id = $1", row["id"], vector
+            )
+    except Exception as exc:  # noqa: BLE001
+        log.warning("重新產生向量失敗 %s：%s", row["id"], exc)
 
 
 async def process_articles(pool: asyncpg.Pool, ids: list) -> dict:

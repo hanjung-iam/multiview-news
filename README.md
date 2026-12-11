@@ -46,8 +46,18 @@ PyTorch 建議先安裝 CPU 版（較小）：
 需在 GitHub repo → **Settings → Secrets and variables → Actions → New repository secret**
 新增 `DATABASE_URL`（內容同 `backend/.env`）。也可在 **Actions** 頁面手動執行。
 
-### 3. Frontend
-需要 Node.js 22 LTS 以上（D7 建立）。
+### 3. Node.js（安裝在同一個虛擬環境中）
+前端需要 Node.js。用 `nodeenv` 把 Node.js 裝進 `backend/.venv`，啟用虛擬環境後 `node`、`npm` 即可使用：
+```bash
+cd backend
+.venv\Scripts\activate
+pip install nodeenv
+nodeenv -p --node=lts           # 下載 Node.js LTS 到 .venv（只需一次）
+node --version
+```
+
+### 4. Frontend
+先啟用 `backend/.venv`（才有 `npm`），再到 `frontend/` 執行（D7 建立）。
 
 ## 新聞來源
 見 `backend/sources.yaml`。已排除對自動化存取回 403 的網站（尊重網站設定）。

@@ -46,5 +46,6 @@ async def embed_query(text: str) -> np.ndarray:
     return (await asyncio.to_thread(embed_texts, [text]))[0]
 
 
-def article_text(title: str, description: str | None) -> str:
-    return f"{title}\n{description}" if description else title
+def article_text(title: str, description: str | None, ai_summary: str | None = None) -> str:
+    """有 AI 摘要（繁中）時一併納入：英文新聞因此也帶有中文內容，中文查詢較容易找到。"""
+    return "\n".join(p for p in (title, description, ai_summary) if p)

@@ -37,7 +37,7 @@ async def embed_pending(pool: asyncpg.Pool, chunk_size: int = 64, limit: int | N
         async with pool.acquire() as conn:
             rows = await conn.fetch(
                 """
-                select id, title, description from public.articles
+                select id, title, description, ai_summary from public.articles
                 where embedding is null
                 order by published_at desc
                 limit $1
@@ -46,7 +46,7 @@ async def embed_pending(pool: asyncpg.Pool, chunk_size: int = 64, limit: int | N
             )
         if not rows:
             break
-        texts = [article_text(r["title"], r["description"]) for r in rows]
+        texts = [article_text(r["title"], r["description"], r["ai_summary"]) for r in rows]
         vectors = await asyncio.to_thread(embed_texts, texts)
         await _write_vectors(pool, [(r["id"], v) for r, v in zip(rows, vectors)])
         done += len(rows)

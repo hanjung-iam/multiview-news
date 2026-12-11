@@ -1,20 +1,29 @@
+import asyncio
+import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.routes import router
 from app.config import get_settings
 from app.db import close_pool, get_pool, init_pool
+from app.embedding import get_model
+
+log = logging.getLogger(__name__)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await init_pool()
+    # 在背景預先載入向量模型（約 10–30 秒），伺服器不必等它就能開始服務
+    warmup = asyncio.create_task(asyncio.to_thread(get_model))
     yield
+    warmup.cancel()
     await close_pool()
 
 
-app = FastAPI(title="AI 新聞整合平台 API", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="AI 新聞整合平台 API", version="0.2.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -23,6 +32,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(router)
 
 
 @app.get("/health")
