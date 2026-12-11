@@ -4,7 +4,7 @@
 
 | 層 | 技術 |
 |---|---|
-| Frontend | Next.js（`frontend/`，D7 建立） |
+| Frontend | Next.js 16（`frontend/`） |
 | Backend | FastAPI（`backend/`） |
 | Database | Supabase PostgreSQL + pgvector（`supabase/migrations/`） |
 | LLM | Claude（Anthropic Python SDK） |
@@ -57,7 +57,13 @@ node --version
 ```
 
 ### 4. Frontend
-先啟用 `backend/.venv`（才有 `npm`），再到 `frontend/` 執行（D7 建立）。
+先啟用 `backend/.venv`（才有 `npm`），並確認後端已啟動：
+```bash
+cd frontend
+copy .env.example .env.local    # API_BASE_URL=http://localhost:8000
+npm install
+npm run dev                     # http://localhost:3000
+```
 
 ## 新聞來源
 見 `backend/sources.yaml`。已排除對自動化存取回 403 的網站（尊重網站設定）。
