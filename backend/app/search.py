@@ -122,3 +122,44 @@ async def search(
     scores = rrf_merge([i for i, _ in semantic], keyword)
     ranked = sorted(scores.items(), key=lambda kv: kv[1], reverse=True)[:k]
     return [Hit(id=i, score=s, similarity=sims.get(i)) for i, s in ranked]
+
+
+async def find_related(
+    conn: asyncpg.Connection, article_id: UUID, *, columns: str, from_sql: str,
+    k: int = 8, window_days: int = 5, min_similarity: float = 0.55, max_per_source: int = 2,
+) -> list[asyncpg.Record] | None:
+    """其他媒體對同一事件的報導（向量相似＋發布時間相近），每家媒體最多 max_per_source 篇。
+
+    回傳的每筆資料包含 columns 指定的欄位與 similarity；文章不存在時回傳 None。
+    """
+    base = await conn.fetchrow(
+        "select embedding, published_at from public.articles where id = $1", article_id
+    )
+    if base is None:
+        return None
+    if base["embedding"] is None:
+        return []
+    rows = await conn.fetch(
+        f"""
+        select {columns}, 1 - (a.embedding <=> $1) as similarity
+        from {from_sql}
+        where a.id <> $2 and a.embedding is not null and {INFORMATIVE}
+          and a.published_at between $3::timestamptz - make_interval(days => $4)
+                                 and $3::timestamptz + make_interval(days => $4)
+          and 1 - (a.embedding <=> $1) >= $5
+        order by a.embedding <=> $1
+        limit 60
+        """,
+        base["embedding"], article_id, base["published_at"], window_days, min_similarity,
+    )
+    per_source: dict[str, int] = {}
+    items: list[asyncpg.Record] = []
+    for r in sorted(rows, key=lambda r: r["similarity"], reverse=True):
+        name = r["source_name"]
+        if per_source.get(name, 0) >= max_per_source:
+            continue
+        per_source[name] = per_source.get(name, 0) + 1
+        items.append(r)
+        if len(items) >= k:
+            break
+    return items

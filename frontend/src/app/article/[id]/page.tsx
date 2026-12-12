@@ -4,10 +4,12 @@ import { Suspense } from "react";
 
 import { AiSummary } from "@/components/AiSummary";
 import { ArticleListSkeleton, SourceLine } from "@/components/ArticleCard";
+import { CoverageComparison } from "@/components/CoverageComparison";
 import { ApiNotFoundError, apiGet } from "@/lib/api";
-import type { ArticleCard, ArticleDetail } from "@/lib/types";
+import type { ArticleCard, ArticleDetail, Comparison } from "@/lib/types";
 
-const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 async function getArticle(id: string): Promise<ArticleDetail> {
   if (!UUID_RE.test(id)) notFound();
@@ -27,7 +29,9 @@ export default function ArticlePage(props: PageProps<"/article/[id]">) {
   );
 }
 
-async function ArticleContent({ params }: Pick<PageProps<"/article/[id]">, "params">) {
+async function ArticleContent({
+  params,
+}: Pick<PageProps<"/article/[id]">, "params">) {
   const { id } = await params;
   const article = await getArticle(id);
 
@@ -73,15 +77,35 @@ async function ArticleContent({ params }: Pick<PageProps<"/article/[id]">, "para
           </p>
         </div>
         <Suspense fallback={<ArticleListSkeleton count={3} />}>
-          <RelatedCoverage id={article.id} />
+          <RelatedCoverage id={article.id} sourceName={article.source.name} />
         </Suspense>
       </section>
     </div>
   );
 }
 
-async function RelatedCoverage({ id }: { id: string }) {
-  const related = await apiGet<ArticleCard[]>(`/api/articles/${id}/related`);
+async function getComparison(id: string): Promise<Comparison | null> {
+  try {
+    return await apiGet<Comparison>(`/api/articles/${id}/compare`);
+  } catch (e) {
+    if (e instanceof ApiNotFoundError) return null; // 尚未比較過
+    throw e;
+  }
+}
+
+async function RelatedCoverage({
+  id,
+  sourceName,
+}: {
+  id: string;
+  sourceName: string;
+}) {
+  const [related, comparison] = await Promise.all([
+    apiGet<ArticleCard[]>(`/api/articles/${id}/related`),
+    getComparison(id),
+  ]);
+  // 至少要有另一家媒體的報導才能比較
+  const canCompare = related.some((a) => a.source.name !== sourceName);
   if (related.length === 0) {
     return (
       <p className="rounded-lg border border-border bg-surface p-5 text-sm text-muted">
@@ -90,17 +114,27 @@ async function RelatedCoverage({ id }: { id: string }) {
     );
   }
   return (
-    <ul className="divide-y divide-border rounded-lg border border-border bg-surface">
-      {related.map((a) => (
-        <li key={a.id} className="space-y-1 p-4">
-          <SourceLine article={a} />
-          <Link href={`/article/${a.id}`} className="block font-medium leading-snug hover:text-accent">
-            {a.title}
-          </Link>
-          {a.ai_summary && <p className="line-clamp-2 text-sm text-muted">{a.ai_summary}</p>}
-        </li>
-      ))}
-    </ul>
+    <div className="space-y-4">
+      {canCompare && (
+        <CoverageComparison key={id} articleId={id} initial={comparison} />
+      )}
+      <ul className="divide-y divide-border rounded-lg border border-border bg-surface">
+        {related.map((a) => (
+          <li key={a.id} className="space-y-1 p-4">
+            <SourceLine article={a} />
+            <Link
+              href={`/article/${a.id}`}
+              className="block font-medium leading-snug hover:text-accent"
+            >
+              {a.title}
+            </Link>
+            {a.ai_summary && (
+              <p className="line-clamp-2 text-sm text-muted">{a.ai_summary}</p>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

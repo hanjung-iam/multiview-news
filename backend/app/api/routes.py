@@ -1,18 +1,21 @@
-"""公開 API：分類、來源、新聞列表、文章詳情、相關報導、搜尋。"""
+"""公開 API：分類、來源、新聞列表、文章詳情、相關報導、多方比較、搜尋。"""
 
 from typing import Annotated
 from uuid import UUID
 
 import asyncpg
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 
 from app.ai.analyze import process_articles
+from app.ai.compare import NotEnoughSources, compare_coverage, get_cached
 from app.api.schemas import (
     ARTICLE_COLUMNS, ARTICLE_FROM, ArticleCard, ArticleDetail, ArticleList, CategoryOut,
     SearchResult, SourceOut, to_card, to_detail,
 )
+from app.api.ratelimit import RateLimiter
+from app.config import get_settings
 from app.db import get_pool
-from app.search import INFORMATIVE, SearchMode, search
+from app.search import SearchMode, find_related, search
 
 router = APIRouter(prefix="/api")
 
@@ -132,37 +135,44 @@ async def related_articles(
     max_per_source: Annotated[int, Query(ge=1, le=5)] = 2,
 ):
     """其他媒體對同一事件的報導（向量相似＋發布時間相近），每家媒體最多 max_per_source 篇。"""
-    base = await conn.fetchrow(
-        "select embedding, published_at, source_id from public.articles where id = $1", article_id
+    rows = await find_related(
+        conn, article_id, columns=ARTICLE_COLUMNS, from_sql=ARTICLE_FROM, k=k,
+        window_days=window_days, min_similarity=min_similarity, max_per_source=max_per_source,
     )
-    if base is None:
+    if rows is None:
         raise HTTPException(404, "找不到這篇新聞")
-    if base["embedding"] is None:
-        return []
-    rows = await conn.fetch(
-        f"""
-        select {ARTICLE_COLUMNS}, 1 - (a.embedding <=> $1) as similarity
-        from {ARTICLE_FROM}
-        where a.id <> $2 and a.embedding is not null and {INFORMATIVE}
-          and a.published_at between $3::timestamptz - make_interval(days => $4)
-                                 and $3::timestamptz + make_interval(days => $4)
-          and 1 - (a.embedding <=> $1) >= $5
-        order by a.embedding <=> $1
-        limit 60
-        """,
-        base["embedding"], article_id, base["published_at"], window_days, min_similarity,
-    )
-    per_source: dict[str, int] = {}
-    items: list[ArticleCard] = []
-    for r in sorted(rows, key=lambda r: r["similarity"], reverse=True):
-        name = r["source_name"]
-        if per_source.get(name, 0) >= max_per_source:
-            continue
-        per_source[name] = per_source.get(name, 0) + 1
-        items.append(to_card(r, r["similarity"]))
-        if len(items) >= k:
-            break
-    return items
+    return [to_card(r, r["similarity"]) for r in rows]
+
+
+# 多方比較每次約 US$0.05–0.1；比較過的結果會存起來，只有第一次或「重新比較」才呼叫 Claude
+compare_limiter = RateLimiter(5, message="比較請求太頻繁，請稍等一分鐘再試")
+
+
+@router.get("/articles/{article_id}/compare")
+async def get_comparison(article_id: UUID):
+    """讀取已存的比較結果；尚未比較過回傳 404。"""
+    cached = await get_cached(article_id)
+    if cached is None:
+        raise HTTPException(404, "尚未比較")
+    return cached
+
+
+@router.post("/articles/{article_id}/compare")
+async def create_comparison(article_id: UUID, request: Request, refresh: bool = False):
+    """請 Claude 比較各家媒體的報導（約 20–60 秒）。已有結果且未要求 refresh 時直接回傳。"""
+    if not refresh and (cached := await get_cached(article_id)) is not None:
+        return cached
+    if not get_settings().anthropic_api_key:
+        raise HTTPException(503, "後端未設定 ANTHROPIC_API_KEY")
+    compare_limiter.check(request)
+    try:
+        return await compare_coverage(article_id)
+    except LookupError:
+        raise HTTPException(404, "找不到這篇新聞") from None
+    except NotEnoughSources as e:
+        raise HTTPException(422, str(e)) from None
+    except RuntimeError as e:
+        raise HTTPException(502, f"AI 比較失敗：{e}") from None
 
 
 @router.get("/search", response_model=SearchResult)

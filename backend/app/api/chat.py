@@ -1,8 +1,6 @@
 """AI 新聞助理 API：POST /api/chat，回應為 NDJSON 串流（事件格式見 app/ai/assistant.py）。"""
 
 import json
-import time
-from collections import defaultdict, deque
 from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Request
@@ -10,14 +8,15 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field, field_validator
 
 from app.ai.assistant import ChatTurn, answer_stream
+from app.api.ratelimit import RateLimiter
 from app.config import get_settings
 
 router = APIRouter(prefix="/api")
 
 MAX_TURNS = 12            # 只帶最近幾則對話（控制 token 成本）
 MAX_QUESTION_CHARS = 1000
-RATE_LIMIT = 10           # 每個 IP 每分鐘最多幾個問題（簡易防濫用，見開發筆記 P1）
-_requests: dict[str, deque[float]] = defaultdict(deque)
+# 每個 IP 每分鐘最多 10 個問題（簡易防濫用，見開發筆記 P5）
+limiter = RateLimiter(10, message="提問太頻繁，請稍等一分鐘再試")
 
 
 class ChatRequest(BaseModel):
@@ -33,21 +32,11 @@ class ChatRequest(BaseModel):
         return v
 
 
-def _check_rate(ip: str) -> None:
-    now = time.monotonic()
-    q = _requests[ip]
-    while q and now - q[0] > 60:
-        q.popleft()
-    if len(q) >= RATE_LIMIT:
-        raise HTTPException(429, "提問太頻繁，請稍等一分鐘再試")
-    q.append(now)
-
-
 @router.post("/chat")
 async def chat(req: ChatRequest, request: Request):
     if not get_settings().anthropic_api_key:
         raise HTTPException(503, "後端未設定 ANTHROPIC_API_KEY")
-    _check_rate(request.client.host if request.client else "unknown")
+    limiter.check(request)
 
     history = req.messages[-MAX_TURNS:]
     while history and history[0].role != "user":  # API 要求第一則是 user

@@ -49,3 +49,31 @@ export type SearchResult = {
   mode: string;
   items: ArticleCard[];
 };
+
+// 多方比較（POST/GET /api/articles/{id}/compare）
+export type ComparedArticle = {
+  n: number;
+  id: string;
+  title: string;
+  source: string;
+  url: string;
+  language: string;
+  published_at: string;
+};
+export type Statement = { text: string; sources: number[] };
+export type Difference = { aspect: string; positions: { source: number; text: string }[] };
+export type Comparison = {
+  article_id: string;
+  created_at: string;
+  model: string;
+  articles: ComparedArticle[];
+  result: {
+    event: string;
+    excluded: number[];
+    common_facts: Statement[];
+    differences: Difference[];
+    conflicts: Difference[];
+    unique_points: Statement[];
+    note: string;
+  };
+};
