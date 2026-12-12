@@ -22,6 +22,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <span className="text-xl font-bold tracking-tight">多視角新聞</span>
               <span className="ml-2 hidden text-sm text-muted sm:inline">AI 整理・多方比較</span>
             </Link>
+            <nav className="flex gap-4 text-sm">
+              <Link href="/" className="hover:text-accent">新聞</Link>
+              <Link href="/assistant" className="hover:text-accent">AI 助理</Link>
+            </nav>
             <form action="/search" className="flex w-full gap-2 sm:w-auto">
               <input
                 name="q"

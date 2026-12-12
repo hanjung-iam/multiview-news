@@ -34,6 +34,7 @@ python scripts/check_feeds.py   # 檢查 RSS 來源
 python scripts/check_setup.py   # 檢查資料庫與 Claude API 連線
 python scripts/run_ingest.py    # 抓取新聞並產生向量
 python scripts/search.py "AI 晶片出口管制"   # 測試語意搜尋
+python scripts/ask.py "最近有什麼科技新聞？"   # 測試 AI 新聞助理（會呼叫 Claude）
 pytest                          # 執行測試
 uvicorn app.main:app --reload   # http://localhost:8000/docs
 ```
@@ -62,7 +63,7 @@ node --version
 cd frontend
 copy .env.example .env.local    # API_BASE_URL=http://localhost:8000
 npm install
-npm run dev                     # http://localhost:3000
+npm run dev                     # http://localhost:3000（AI 助理：/assistant）
 ```
 
 ## 新聞來源

@@ -1,6 +1,6 @@
 // 呼叫 FastAPI 後端（只在伺服器端使用：Server Components 與 Server Functions）
 
-const API_BASE = process.env.API_BASE_URL ?? "http://localhost:8000";
+export const API_BASE = process.env.API_BASE_URL ?? "http://localhost:8000";
 
 export class ApiNotFoundError extends Error {}
 

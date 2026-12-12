@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.chat import router as chat_router
 from app.api.routes import router
 from app.config import get_settings
 from app.db import close_pool, get_pool, init_pool
@@ -23,7 +24,7 @@ async def lifespan(app: FastAPI):
     await close_pool()
 
 
-app = FastAPI(title="AI 新聞整合平台 API", version="0.2.0", lifespan=lifespan)
+app = FastAPI(title="AI 新聞整合平台 API", version="0.3.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -34,6 +35,7 @@ app.add_middleware(
 )
 
 app.include_router(router)
+app.include_router(chat_router)
 
 
 @app.get("/health")
