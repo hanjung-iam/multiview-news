@@ -31,6 +31,7 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --font-sans: var(--font-geist-sans), "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+  --font-brand: var(--font-playfair), Georgia, serif;
 }
 
 body {

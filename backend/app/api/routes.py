@@ -31,6 +31,9 @@ async def get_conn():
 Conn = Annotated[asyncpg.Connection, Depends(get_conn)]
 CategoryQ = Annotated[str | None, Query(pattern="^(" + "|".join(CATEGORIES) + ")$")]
 LanguageQ = Annotated[str | None, Query(pattern="^(zh|en)$")]
+_CAT = "(" + "|".join(CATEGORIES) + ")"
+# 新聞列表可一次指定多個分類（逗號分隔），例如前端的「生活」＝ lifestyle,society,science,sports
+CategoriesQ = Annotated[str | None, Query(pattern=f"^{_CAT}(,{_CAT})*$")]
 
 
 async def _cards_by_ids(conn: asyncpg.Connection, ids: list[UUID],
@@ -66,7 +69,7 @@ async def list_sources(conn: Conn):
 @router.get("/articles", response_model=ArticleList)
 async def list_articles(
     conn: Conn,
-    category: CategoryQ = None,
+    category: CategoriesQ = None,
     language: LanguageQ = None,
     source: Annotated[str | None, Query(description="媒體名稱，例如 中央社")] = None,
     summarized: Annotated[bool, Query(description="只顯示已有 AI 摘要的新聞")] = False,
@@ -74,7 +77,8 @@ async def list_articles(
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
 ):
     clauses, params = [VISIBLE], []
-    for value, sql in ((category, "a.category = ${}"), (language, "a.language = ${}"),
+    categories = category.split(",") if category else None
+    for value, sql in ((categories, "a.category = any(${}::text[])"), (language, "a.language = ${}"),
                        (source, "s.name = ${}")):
         if value:
             params.append(value)

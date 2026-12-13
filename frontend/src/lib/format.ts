@@ -1,18 +1,22 @@
+// 網站顯示的分類。資料庫與 AI 分類仍是 10 類；社會、科學、體育在網站上併入「生活」，
+// 之後想拆開只要改這裡（slugs），不需要重新分類。
 export const CATEGORIES = [
-  { slug: "politics", name: "政治" },
-  { slug: "international", name: "國際" },
-  { slug: "business", name: "財經" },
-  { slug: "technology", name: "科技" },
-  { slug: "society", name: "社會" },
-  { slug: "health", name: "健康" },
-  { slug: "science", name: "科學" },
-  { slug: "entertainment", name: "娛樂" },
-  { slug: "sports", name: "體育" },
-  { slug: "lifestyle", name: "生活" },
+  { slug: "international", name: "國際", slugs: ["international"] },
+  { slug: "business", name: "財經", slugs: ["business"] },
+  { slug: "technology", name: "科技", slugs: ["technology"] },
+  { slug: "politics", name: "政治", slugs: ["politics"] },
+  { slug: "health", name: "健康", slugs: ["health"] },
+  { slug: "entertainment", name: "娛樂", slugs: ["entertainment"] },
+  { slug: "lifestyle", name: "生活", slugs: ["lifestyle", "society", "science", "sports"] },
 ] as const;
 
+/** 網址上的分類（例如 lifestyle）→ 後端查詢用的分類清單（逗號分隔） */
+export function categoryQuery(slug: string | undefined): string | undefined {
+  return CATEGORIES.find((c) => c.slug === slug)?.slugs.join(",");
+}
+
 export const CATEGORY_NAME: Record<string, string> = Object.fromEntries(
-  CATEGORIES.map((c) => [c.slug, c.name]),
+  CATEGORIES.flatMap((c) => c.slugs.map((s) => [s, c.name])),
 );
 
 export const ENTITY_TYPE_NAME: Record<string, string> = {

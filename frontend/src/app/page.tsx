@@ -3,7 +3,7 @@ import { Suspense } from "react";
 
 import { ArticleCard, ArticleListSkeleton } from "@/components/ArticleCard";
 import { apiGet } from "@/lib/api";
-import { CATEGORIES } from "@/lib/format";
+import { categoryQuery } from "@/lib/format";
 import type { ArticleList } from "@/lib/types";
 
 const PAGE_SIZE = 20;
@@ -22,14 +22,14 @@ function hrefWith(filters: Filters, change: Partial<Filters>): string {
   return qs ? `/?${qs}` : "/";
 }
 
-function Chip({ href, active, children }: { href: string; active: boolean; children: React.ReactNode }) {
+/** 語言選項：選中時加粗並加底線 */
+function TextOption({ href, active, children }: { href: string; active: boolean; children: React.ReactNode }) {
   return (
     <Link
       href={href}
-      className={`whitespace-nowrap rounded-full border px-3 py-1 text-sm ${
-        active
-          ? "border-accent bg-accent text-surface"
-          : "border-border bg-surface text-foreground hover:border-accent"
+      aria-current={active ? "true" : undefined}
+      className={`border-b-2 px-0.5 pb-0.5 ${
+        active ? "border-foreground font-bold text-foreground" : "border-transparent text-muted hover:text-foreground"
       }`}
     >
       {children}
@@ -56,7 +56,7 @@ async function HomeContent({ searchParams }: Pick<PageProps<"/">, "searchParams"
   const page = Math.max(1, Number(filters.page) || 1);
 
   const data = await apiGet<ArticleList>("/api/articles", {
-    category: filters.category,
+    category: categoryQuery(filters.category),
     language: filters.lang,
     summarized: filters.ai === "1" ? true : undefined,
     offset: (page - 1) * PAGE_SIZE,
@@ -66,33 +66,27 @@ async function HomeContent({ searchParams }: Pick<PageProps<"/">, "searchParams"
 
   return (
     <div className="space-y-5">
-      <nav className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1" aria-label="分類">
-        <Chip href={hrefWith(filters, { category: undefined })} active={!filters.category}>
-          全部
-        </Chip>
-        {CATEGORIES.map((c) => (
-          <Chip key={c.slug} href={hrefWith(filters, { category: c.slug })} active={filters.category === c.slug}>
-            {c.name}
-          </Chip>
-        ))}
-      </nav>
-
-      <div className="flex flex-wrap items-center gap-2 text-sm">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
         <span className="text-muted">語言</span>
         {[
           { value: undefined, label: "全部" },
           { value: "zh", label: "中文" },
           { value: "en", label: "英文" },
         ].map((o) => (
-          <Chip key={o.label} href={hrefWith(filters, { lang: o.value })} active={filters.lang === o.value}>
+          <TextOption key={o.label} href={hrefWith(filters, { lang: o.value })} active={filters.lang === o.value}>
             {o.label}
-          </Chip>
+          </TextOption>
         ))}
-        <span className="mx-1 text-border">|</span>
-        <Chip href={hrefWith(filters, { ai: filters.ai === "1" ? undefined : "1" })} active={filters.ai === "1"}>
+        <Link
+          href={hrefWith(filters, { ai: filters.ai === "1" ? undefined : "1" })}
+          aria-pressed={filters.ai === "1"}
+          className={`ml-3 whitespace-nowrap rounded-full border border-foreground px-3.5 py-1 text-[13px] ${
+            filters.ai === "1" ? "bg-foreground text-surface" : "text-foreground hover:bg-background"
+          }`}
+        >
           只看有 AI 摘要
-        </Chip>
-        <span className="ml-auto text-muted">共 {data.total} 則</span>
+        </Link>
+        <span className="ml-auto text-muted">共 {data.total.toLocaleString()} 則</span>
       </div>
 
       {data.items.length === 0 ? (

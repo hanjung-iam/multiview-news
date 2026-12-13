@@ -42,7 +42,7 @@ PRICE_IN, PRICE_OUT, PRICE_CACHE_READ, PRICE_CACHE_WRITE = 4.0, 20.0, 0.4, 5.0  
 CATEGORIES = ["politics", "international", "business", "technology", "society",
               "health", "science", "entertainment", "sports", "lifestyle"]
 
-SYSTEM_PROMPT = """你是「多視角新聞」網站的 AI 新聞助理，替台灣讀者回答與新聞有關的問題。
+SYSTEM_PROMPT = """你是「Polyphony」新聞網站的 AI 新聞助理，替台灣讀者回答與新聞有關的問題。
 
 查資料：
 - 一律先用工具查本站新聞資料庫，再根據查到的內容回答。
