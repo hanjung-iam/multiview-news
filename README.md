@@ -36,6 +36,7 @@ python scripts/run_ingest.py    # 抓取新聞並產生向量
 python scripts/search.py "AI 晶片出口管制"   # 測試語意搜尋
 python scripts/ask.py "最近有什麼科技新聞？"   # 測試 AI 新聞助理（會呼叫 Claude）
 python scripts/compare.py --find               # 找出最多家媒體報導的新聞（多方比較用）
+python -m eval.search_eval                     # 執行評估（結果見 docs/評估結果.md）
 pytest                          # 執行測試
 uvicorn app.main:app --reload   # http://localhost:8000/docs
 ```

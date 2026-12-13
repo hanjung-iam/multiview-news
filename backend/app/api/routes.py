@@ -15,7 +15,7 @@ from app.api.schemas import (
 from app.api.ratelimit import RateLimiter
 from app.config import get_settings
 from app.db import get_pool
-from app.search import SearchMode, find_related, search
+from app.search import VISIBLE, SearchMode, find_related, search
 
 router = APIRouter(prefix="/api")
 
@@ -73,7 +73,7 @@ async def list_articles(
     offset: Annotated[int, Query(ge=0)] = 0,
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
 ):
-    clauses, params = [], []
+    clauses, params = [VISIBLE], []
     for value, sql in ((category, "a.category = ${}"), (language, "a.language = ${}"),
                        (source, "s.name = ${}")):
         if value:
@@ -81,7 +81,7 @@ async def list_articles(
             clauses.append(sql.format(len(params)))
     if summarized:
         clauses.append("a.ai_status = 'done'")
-    where = ("where " + " and ".join(clauses)) if clauses else ""
+    where = "where " + " and ".join(clauses)
     total = await conn.fetchval(f"select count(*) from {ARTICLE_FROM} {where}", *params)
     rows = await conn.fetch(
         f"""
@@ -96,7 +96,7 @@ async def list_articles(
 
 async def _detail(conn: asyncpg.Connection, article_id: UUID) -> ArticleDetail:
     row = await conn.fetchrow(
-        f"select {ARTICLE_COLUMNS} from {ARTICLE_FROM} where a.id = $1", article_id
+        f"select {ARTICLE_COLUMNS} from {ARTICLE_FROM} where a.id = $1 and {VISIBLE}", article_id
     )
     if row is None:
         raise HTTPException(404, "找不到這篇新聞")

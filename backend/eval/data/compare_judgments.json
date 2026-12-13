@@ -1,0 +1,541 @@
+{
+  "c79ad93a-b24c-4135-8ff5-8da06cda30c8": {
+    "items": [
+      {
+        "item": "C1",
+        "verdict": "correct",
+        "reason": "六篇皆報導艾森科特取代內塔尼亞胡出任總理（文章6導言亦提及），來源正確。"
+      },
+      {
+        "item": "C2",
+        "verdict": "correct",
+        "reason": "文章2、3、5均載明58票贊成、50票反對、11票棄權；文章3、5指出未過半，文章2稱少數政府。"
+      },
+      {
+        "item": "C3",
+        "verdict": "partial",
+        "reason": "文章1、2、5明確提及光譜廣泛、少數派、仰賴阿拉伯政黨。但文章6導言只說根基脆弱，未提少數派或阿拉伯政黨；文章3未明確提及阿拉伯政黨；文章4只談需與阿拉伯政黨合作。來源列得過寬。"
+      },
+      {
+        "item": "C4",
+        "verdict": "partial",
+        "reason": "文章2、3、5支持。文章1只提內塔尼亞胡在告別演說中抨擊新政府，並說外界不預期他會保持沉默，未明確寫他誓言推翻政府，列入來源較牽強。"
+      },
+      {
+        "item": "C5",
+        "verdict": "correct",
+        "reason": "文章2、3引述川普「會做得很出色」；文章4提及川普稱兩人「志同道合」。"
+      },
+      {
+        "item": "C6",
+        "verdict": "partial",
+        "reason": "各要點大致都有多家支持：支持加薩計畫見文章1、3、6；瓦解哈瑪斯見文章1、3、6；阻止伊朗擁核見文章1、3；反對巴勒斯坦建國見文章1、2、4。但文章4未提支持加薩和平計畫，文章6未提巴勒斯坦國，各來源與各要點的對應不完全精確。"
+      },
+      {
+        "item": "U1",
+        "verdict": "correct",
+        "reason": "族裔背景、馬加爾的歧視言論、達希耶主義均僅見於文章4。"
+      },
+      {
+        "item": "U2",
+        "verdict": "correct",
+        "reason": "僅文章5提及貪腐案法官建議與認罪協商。"
+      },
+      {
+        "item": "U3",
+        "verdict": "correct",
+        "reason": "首位女性財長與前往哭牆祈禱均出自文章2。"
+      },
+      {
+        "item": "U4",
+        "verdict": "correct",
+        "reason": "調查涵蓋其任參謀總長時期、預算案未過則政府倒台，均僅見於文章1。"
+      },
+      {
+        "item": "U5",
+        "verdict": "correct",
+        "reason": "首次內閣會議、光明節蠟燭、馬克宏祝賀均出自文章3。"
+      },
+      {
+        "item": "U6",
+        "verdict": "correct",
+        "reason": "18個月內瓦解哈瑪斯僅見於文章6導言。"
+      },
+      {
+        "item": "D1",
+        "verdict": "correct",
+        "reason": "各篇報導重點的描述均符合原文。"
+      },
+      {
+        "item": "D2",
+        "verdict": "correct",
+        "reason": "各篇引述對象的描述大致正確，僅有少量省略，不構成錯誤。"
+      },
+      {
+        "item": "D3",
+        "verdict": "correct",
+        "reason": "各篇對其安全立場的描述與原文相符。"
+      },
+      {
+        "item": "D4",
+        "verdict": "correct",
+        "reason": "文章2、3、5、1對內塔尼亞胡下台的定位描述均符合原文。"
+      },
+      {
+        "item": "X1",
+        "verdict": "partial",
+        "reason": "文章4只說未能與聖經猶太教聯盟達成最終協議，並未表示聯盟中沒有任何極端正統派政黨，不必然與文章1、5構成直接矛盾；較屬說法存在張力或詳略不同。"
+      }
+    ],
+    "off_topic_included": [],
+    "neutral": true,
+    "neutrality_issues": [],
+    "usefulness": 4,
+    "comment": "整體忠實且結構清楚。部分共同事實的來源列得過寬，例如C3、C4、C6將僅部分支持的文章也納入；X1的矛盾性不夠明確。"
+  },
+  "6e8f5482-b5c1-4e02-b2bd-1029f7bcbd2b": {
+    "items": [
+      {
+        "item": "C1",
+        "verdict": "correct",
+        "reason": "六篇都提到六國系統漏洞，並稱漏洞已修復。文章5沒有明確說「數百萬人」，但其餘各篇支持，整體成立。"
+      },
+      {
+        "item": "C2",
+        "verdict": "correct",
+        "reason": "各篇都提到茲維爾在網誌公布哈利夫婦等人經遮蓋的護照及馬克宏、阿特曼的簽證資料。文章3未提強生與布萊爾，但文章1、2、4、5、6支持，核心內容正確。"
+      },
+      {
+        "item": "C3",
+        "verdict": "correct",
+        "reason": "文章1（週四）、3、6都提到在倫敦歐洲黑帽大會發表。文章5只說「倫敦一場網路安全會議」，沒有日期與會議名稱，但不影響整體成立。"
+      },
+      {
+        "item": "C4",
+        "verdict": "partial",
+        "reason": "「奈及利亞規模最大」只有文章3、5明確提及。文章1、4、6只說能核准或拒絕簽證，未指奈及利亞最大；文章6節錄在奈及利亞段落處中斷。來源標示略寬。"
+      },
+      {
+        "item": "C5",
+        "verdict": "correct",
+        "reason": "文章1、3、4都提到奈及利亞證實外洩，且發生於2025年系統升級維護期間。文章6只提到證實外洩、未提時間點，但整體有多家支持。"
+      },
+      {
+        "item": "C6",
+        "verdict": "correct",
+        "reason": "文章2、3、4、5提到英國緊急調查；文章1、2、4提到外洩發生於英國境外、內政部檢視；文章3由斯特里廷說明非英國系統。合理成立。"
+      },
+      {
+        "item": "U1",
+        "verdict": "correct",
+        "reason": "北韓公民1,200筆、教廷護照、史坦麥爾、布特林都只見於文章6。"
+      },
+      {
+        "item": "U2",
+        "verdict": "correct",
+        "reason": "斯里蘭卡移民局的回應只見於文章4，內容相符。"
+      },
+      {
+        "item": "U3",
+        "verdict": "correct",
+        "reason": "斯特里廷的發言只見於文章3，內容相符（文章3稱其為國防大臣，摘要以「閣員」概括）。"
+      },
+      {
+        "item": "U4",
+        "verdict": "correct",
+        "reason": "哈利夫婦2024年5月訪奈及利亞3天、發言人不予置評，只見於文章3。"
+      },
+      {
+        "item": "U5",
+        "verdict": "correct",
+        "reason": "文章1結尾提到迦納已先開始汰換舊簽證系統，其他篇未提。"
+      },
+      {
+        "item": "U6",
+        "verdict": "correct",
+        "reason": "風險分析與萬豪案例只見於文章4。"
+      },
+      {
+        "item": "D1",
+        "verdict": "correct",
+        "reason": "各篇的重點與框架描述都符合原文，包括文章1的柏南引述、文章3的「全中鏢」「重災區」用詞、文章6的問答形式等。"
+      },
+      {
+        "item": "D2",
+        "verdict": "correct",
+        "reason": "各篇引述對象歸屬正確。"
+      },
+      {
+        "item": "D3",
+        "verdict": "correct",
+        "reason": "文章3（路透社）、4（BBC了解）、5（連線）的阿特曼護照說法都符合原文。"
+      },
+      {
+        "item": "X1",
+        "verdict": "correct",
+        "reason": "文章4稱前總統喬·拜登，文章3、5、6稱吉兒·拜登，屬於人物不一致。"
+      },
+      {
+        "item": "X2",
+        "verdict": "correct",
+        "reason": "文章1、3說「數月」，文章6與文章4另一處說「一年多」，確實有出入。"
+      },
+      {
+        "item": "X3",
+        "verdict": "partial",
+        "reason": "83萬本是國際護照，330萬份是含本國與國際的全部申請；文章4同時列出兩者，可以並存。這比較像統計口徑不同，不完全是矛盾，只有文章5將83萬稱為護照申請略有出入。"
+      }
+    ],
+    "off_topic_included": [],
+    "neutral": true,
+    "neutrality_issues": [],
+    "usefulness": 4,
+    "comment": "整體忠實且結構清楚，獨家內容與角度差異都歸屬正確。小瑕疵有兩處：C4的來源標示偏寬；X3把統計口徑不同的數字當成矛盾。"
+  },
+  "b813f16a-b60d-4140-8535-167917070b38": {
+    "items": [
+      {
+        "item": "C1",
+        "verdict": "correct",
+        "reason": "文章1（紐約10日電，報告作者「今天」表示）、文章3（12/10發布）、文章4（12月10日公布兩份報告）皆支持。"
+      },
+      {
+        "item": "C2",
+        "verdict": "correct",
+        "reason": "文章1提到愈來愈多研發工作由AI自主完成；文章3指AI能自行提出構想、執行實驗；文章4指AI開始參與下一代AI開發。"
+      },
+      {
+        "item": "C3",
+        "verdict": "correct",
+        "reason": "文章1明確提及2028年底；文章2標題為「AI could surpass humans by late 2028」。"
+      },
+      {
+        "item": "C4",
+        "verdict": "correct",
+        "reason": "文章3與文章4皆提到Model 7跨越RSP自動化AI研發門檻。"
+      },
+      {
+        "item": "C5",
+        "verdict": "correct",
+        "reason": "文章3與文章4（小標題）皆提到進步速度為過去的2.17倍。"
+      },
+      {
+        "item": "C6",
+        "verdict": "correct",
+        "reason": "文章1說明RSI讓AI設計下一代模型並提及能力急遽加速；文章4說明RSI可能形成加速的正向回饋循環。"
+      },
+      {
+        "item": "U1",
+        "verdict": "correct",
+        "reason": "僅文章1提及Mythos 5.2，內容相符。"
+      },
+      {
+        "item": "U2",
+        "verdict": "correct",
+        "reason": "僅文章1提及加州立法者的提案，內容相符。"
+      },
+      {
+        "item": "U3",
+        "verdict": "correct",
+        "reason": "文章3提及風險由8月的「低」改列為「不確定」，以及調派逾100名技術人員，內容相符。"
+      },
+      {
+        "item": "U4",
+        "verdict": "partial",
+        "reason": "細節確由文章3支持；但文章1也提到Anthropic於11月底刻意放慢一款新模型的開發，屬類似資訊，並非完全僅單一媒體提及。"
+      },
+      {
+        "item": "U5",
+        "verdict": "correct",
+        "reason": "文章4記載Weinberg所述比例從2月不到1%升至26%，以及最快2027年夏天的警告。"
+      },
+      {
+        "item": "U6",
+        "verdict": "correct",
+        "reason": "文章4記載Rodemoyer的離職信，以及Anthropic否認其員工身分。"
+      },
+      {
+        "item": "D1",
+        "verdict": "correct",
+        "reason": "三家報導的切入角度描述皆符合原文。"
+      },
+      {
+        "item": "D2",
+        "verdict": "correct",
+        "reason": "各家引述來源歸屬正確。"
+      },
+      {
+        "item": "D3",
+        "verdict": "correct",
+        "reason": "三家對不確定性的處理描述皆符合原文。"
+      }
+    ],
+    "off_topic_included": [],
+    "neutral": true,
+    "neutrality_issues": [],
+    "usefulness": 4,
+    "comment": "整體忠實於原文，排除文章5（CBS專訪）與文章6（Tom Brown捐股）合理。U4的延後訓練與文章1提到的放慢模型開發有所重疊，略有瑕疵。提醒中指出文章1報告與文章3、4報告未必為同一份，處理謹慎。"
+  },
+  "5279e56d-e753-4cce-a54b-2f52597e2fcd": {
+    "items": [
+      {
+        "item": "C1",
+        "verdict": "correct",
+        "reason": "文章1、2、3、4都提到Nscale因資金或融資問題，西維吉尼亞州資料中心建設暫停、暫緩或研擬停工。"
+      },
+      {
+        "item": "C2",
+        "verdict": "correct",
+        "reason": "文章2稱「英國新興雲端算力商」，文章3稱「英國新興雲端服務商」，文章4稱「英國AI雲端業者」，三家都支持。"
+      },
+      {
+        "item": "C3",
+        "verdict": "correct",
+        "reason": "四篇各有對應內容：文章1提到與輝達的信用擔保延宕，文章2提到10-Q季報承認夥伴融資遇阻，文章3提到輝達承諾融資延後，文章4提到Nscale獲輝達支持。該項已註明各篇提及的面向不同。"
+      },
+      {
+        "item": "C4",
+        "verdict": "correct",
+        "reason": "文章2、4提到美亞股市暴跌；文章5與文章6的標題、導言提到融資疑慮使美股及AI類股重挫。整體有多家支持，但文章5、6只涉及美股部分。"
+      },
+      {
+        "item": "C5",
+        "verdict": "correct",
+        "reason": "文章4提到聯準會可能再升息，文章5提到升息憂慮，文章6標題提到擔憂升息，三家都支持。"
+      },
+      {
+        "item": "C6",
+        "verdict": "correct",
+        "reason": "文章4的內文、文章5的內文、文章6的標題都寫費半下跌4.69%。"
+      },
+      {
+        "item": "U1",
+        "verdict": "correct",
+        "reason": "Anthropic、推遲IPO、停止招聘、延後付款、16.5億美元收購Anyscale等細節，僅見於文章1。"
+      },
+      {
+        "item": "U2",
+        "verdict": "correct",
+        "reason": "輝達補交10-Q季報、首度承認夥伴融資遇阻，僅見於文章2的導言。"
+      },
+      {
+        "item": "U3",
+        "verdict": "correct",
+        "reason": "考慮出售8GW算力基地，僅見於文章3。"
+      },
+      {
+        "item": "U4",
+        "verdict": "correct",
+        "reason": "台股點數、跌點、台積電股價、外資連6日賣超、新台幣匯價，都與文章4相符且僅見於該篇。"
+      },
+      {
+        "item": "U5",
+        "verdict": "correct",
+        "reason": "道瓊、標普、那斯達克的數據與文章5相符。文章6標題雖提及那指跌729點，但沒有收盤值。"
+      },
+      {
+        "item": "U6",
+        "verdict": "correct",
+        "reason": "韓股跌5.36%、日經跌2249點，僅見於文章4。"
+      },
+      {
+        "item": "D1",
+        "verdict": "correct",
+        "reason": "各篇的報導重點描述都與原文相符。"
+      },
+      {
+        "item": "D2",
+        "verdict": "correct",
+        "reason": "引述來源的歸屬正確：文章1為彭博與馬斯克貼文，文章2為路透，文章3為代工廠回應，文章4為Methany、李永年、戴志言，文章5為編譯外電。"
+      },
+      {
+        "item": "D3",
+        "verdict": "correct",
+        "reason": "文章1的馬斯克預言、文章3的CoreWeave與東南亞及出口管制、文章4的出口管制與台積電營收，都與原文相符。"
+      },
+      {
+        "item": "X1",
+        "verdict": "correct",
+        "reason": "文章1稱已暫停，文章2稱宣布暫緩，文章4稱逐步縮減並研擬停工，對停工是否已發生的說法確有差異。文章3的「傳出」也與原文相符。"
+      }
+    ],
+    "off_topic_included": [],
+    "neutral": true,
+    "neutrality_issues": [],
+    "usefulness": 4,
+    "comment": "比較結果整體忠實於原文，來源標註正確，並已提醒文章6的內文無關、只能依標題與導言比較。C3與C4在部分來源上的支持較為寬鬆：文章4只提到Nscale獲輝達支持，文章5、6只涉及美股。不過都在合理範圍內，未構成錯誤。"
+  },
+  "b0764dad-aea1-46ae-93d7-ad2db69e3cba": {
+    "items": [
+      {
+        "item": "C1",
+        "verdict": "correct",
+        "reason": "五篇都提到公投通過後政院提出修法以回應結果；文章2、3、4、5也支持院會於10日通過。文章1未寫明日期，但不影響整體。"
+      },
+      {
+        "item": "C2",
+        "verdict": "correct",
+        "reason": "文章1（環團說以淨零排放取代非核家園）、文章2、4、5皆支持。"
+      },
+      {
+        "item": "C3",
+        "verdict": "correct",
+        "reason": "文章2、4列出三原則內容並說明入法，文章5提及「核電重啟三原則」入法。"
+      },
+      {
+        "item": "C4",
+        "verdict": "correct",
+        "reason": "文章1、2、3（導言提到環團批評棄守非核家園）、5皆提到環團批評。"
+      },
+      {
+        "item": "C5",
+        "verdict": "partial",
+        "reason": "記者會及丁俊和關於重大政策公投、無修法義務、藉公投之名卸責的說法，有文章1、2支持；但「政治交代」在文章2中是崔愫欣的說法，算在丁俊和名下屬輕微錯置。"
+      },
+      {
+        "item": "C6",
+        "verdict": "correct",
+        "reason": "文章4、5皆提到張忠謀指出台灣缺電。"
+      },
+      {
+        "item": "U1",
+        "verdict": "correct",
+        "reason": "只有文章5提到公投日期與票數，內容相符。"
+      },
+      {
+        "item": "U2",
+        "verdict": "correct",
+        "reason": "文章5卓榮泰的引述相符。"
+      },
+      {
+        "item": "U3",
+        "verdict": "correct",
+        "reason": "文章1楊家法說法與擁核方主張核電是綠電、減碳工具，內容相符。"
+      },
+      {
+        "item": "U4",
+        "verdict": "correct",
+        "reason": "文章2謝志誠及地球公民基金會林冠伶的說法相符。"
+      },
+      {
+        "item": "U5",
+        "verdict": "correct",
+        "reason": "文章2列出的四項訴求相符。"
+      },
+      {
+        "item": "U6",
+        "verdict": "correct",
+        "reason": "文章3導言有莊瑞雄此一說法。"
+      },
+      {
+        "item": "D1",
+        "verdict": "correct",
+        "reason": "各篇報導重點與引述對象的描述都符合原文。"
+      },
+      {
+        "item": "D2",
+        "verdict": "correct",
+        "reason": "各篇的框架描述都有原文支持：文章1美化核電、混淆概念及供電穩定；文章2解套、撤回草案；文章4文字調整；文章5政策倒退對照溝通。"
+      },
+      {
+        "item": "D3",
+        "verdict": "correct",
+        "reason": "文章4以張忠謀言論作為批評依據，文章5詳述HBR專訪中的矽盾與產能外移，描述相符。"
+      }
+    ],
+    "off_topic_included": [],
+    "neutral": true,
+    "neutrality_issues": [],
+    "usefulness": 5,
+    "comment": "整體忠實於原文。正確排除了無關的文章6，各項來源歸屬大致正確。唯一的小瑕疵是C5把崔愫欣的「政治交代」說法併入丁俊和名下。"
+  },
+  "c6ef3496-ebca-4f6c-8eaf-d53bc565abf2": {
+    "items": [
+      {
+        "item": "C1",
+        "verdict": "correct",
+        "reason": "六篇都提到黃仁勳出席眾議院情報委員會閉門聽證，且為近期第三度赴國會；文章5以1日、3日及當日的時序呈現。"
+      },
+      {
+        "item": "C2",
+        "verdict": "correct",
+        "reason": "文章1、2、3明確支持致歉內容、黃樂的Megaspeed背景及間諜嫌疑；文章5、6也提到相關致歉，但細節較少。"
+      },
+      {
+        "item": "C3",
+        "verdict": "correct",
+        "reason": "文章1、2、4、6均提到輝達將提供完整系統並保留所有權，以掌握設備位置與使用者。"
+      },
+      {
+        "item": "C4",
+        "verdict": "correct",
+        "reason": "文章1、4、6均提到定期實地查核、揭露終端用戶及取得出口許可。"
+      },
+      {
+        "item": "C5",
+        "verdict": "correct",
+        "reason": "文章1稱「massive counterintelligence failure」，文章3、5、6稱「反情報災難」。"
+      },
+      {
+        "item": "C6",
+        "verdict": "correct",
+        "reason": "文章2、3、4、6均提及黃仁勳承認晶片曾遭轉運至中國。"
+      },
+      {
+        "item": "U1",
+        "verdict": "correct",
+        "reason": "股價跌破11月低點及中國否認黃樂是間諜，僅見於文章2。"
+      },
+      {
+        "item": "U2",
+        "verdict": "correct",
+        "reason": "參議院同意對盧特尼克發傳票，僅見於文章3。"
+      },
+      {
+        "item": "U3",
+        "verdict": "partial",
+        "reason": "Fleet Intelligence 的名稱僅見於文章4，但部署技術確認GPU身分與位置、向美方分享情報協助偵測未授權用途，文章1也有提到。"
+      },
+      {
+        "item": "U4",
+        "verdict": "partial",
+        "reason": "文章6也引述海姆斯指黃仁勳未接受安全簡報、政府未檢查其電子裝置，並非僅文章5提及。"
+      },
+      {
+        "item": "U5",
+        "verdict": "correct",
+        "reason": "2027年1月續查及盧特尼克17日作證，僅見於文章6。"
+      },
+      {
+        "item": "U6",
+        "verdict": "correct",
+        "reason": "未見裝置遭入侵的證據，僅見於文章6。"
+      },
+      {
+        "item": "D1",
+        "verdict": "correct",
+        "reason": "各篇報導重點的描述均符合原文。"
+      },
+      {
+        "item": "D2",
+        "verdict": "correct",
+        "reason": "各篇對新制適用範圍的描述均符合原文。"
+      },
+      {
+        "item": "D3",
+        "verdict": "correct",
+        "reason": "各篇引述的議員及其評價均正確歸屬。"
+      },
+      {
+        "item": "D4",
+        "verdict": "correct",
+        "reason": "各篇的責任歸屬框架描述均符合原文。"
+      }
+    ],
+    "off_topic_included": [],
+    "neutral": true,
+    "neutrality_issues": [],
+    "usefulness": 4,
+    "comment": "整體忠實於原文。主要瑕疵在兩個單一媒體項目：U3、U4 的內容其實另有一家媒體也提到，不完全是單一來源。其他共同事實、角度差異均正確。另外，文章3與文章5對克勞福德評價的不同，比較結果只放在角度差異（D3），沒有特別點出。"
+  }
+}

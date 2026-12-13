@@ -30,7 +30,7 @@ from app.api.schemas import ARTICLE_COLUMNS, ARTICLE_FROM
 from app.config import get_settings
 from app.db import get_pool
 from app.ingest.normalize import TW_TZ
-from app.search import INFORMATIVE, search
+from app.search import INFORMATIVE, VISIBLE, search
 
 log = logging.getLogger(__name__)
 
@@ -171,7 +171,7 @@ def _search_result(row, *, detail: bool = False) -> dict[str, Any]:
 async def _fetch_rows(ids: list[UUID]):
     async with get_pool().acquire() as conn:
         rows = await conn.fetch(
-            f"select {ARTICLE_COLUMNS} from {ARTICLE_FROM} where a.id = any($1::uuid[])", ids
+            f"select {ARTICLE_COLUMNS} from {ARTICLE_FROM} where a.id = any($1::uuid[]) and {VISIBLE}", ids
         )
     by_id = {r["id"]: r for r in rows}
     return [by_id[i] for i in ids if i in by_id]
@@ -188,7 +188,7 @@ async def _run_tool(name: str, raw: Any, seen: dict[str, SourceRef]) -> tuple[li
             rows = await _fetch_rows([h.id for h in hits])
         elif name == "latest_news":
             args = LatestNewsInput.model_validate(raw)
-            clauses, params = [INFORMATIVE], [args.limit]
+            clauses, params = [INFORMATIVE, VISIBLE], [args.limit]
             for col, value in (("a.category", args.category), ("a.language", args.language)):
                 if value:
                     params.append(value)

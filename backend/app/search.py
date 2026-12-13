@@ -21,6 +21,10 @@ RRF_K = 60
 # 沒有導言、標題又很短（例如 Taipei Times 的 "Tech Now"）的向量幾乎不含資訊，
 # 會和任何查詢都「有點像」而擠掉真正相關的結果，因此不納入語意搜尋。
 INFORMATIVE = "(a.description is not null or a.ai_summary is not null or char_length(a.title) >= 25)"
+# 抓不到全文（excerpt-only）且 RSS 導言不到 100 字的文章，AI 摘要只能依標題推測，
+# 讀者點原文也常被媒體網站擋（403），因此不在網站與助理中顯示。
+VISIBLE = ("not (coalesce(a.ai_model, '') like '%excerpt-only%'"
+           " and coalesce(char_length(a.description), 0) < 100)")
 CANDIDATES = 50
 
 
@@ -67,7 +71,7 @@ async def semantic_candidates(
         f"""
         select a.id, 1 - (a.embedding <=> $1) as similarity
         from public.articles a
-        where a.embedding is not null and {INFORMATIVE} {where}
+        where a.embedding is not null and {INFORMATIVE} and {VISIBLE} {where}
         order by a.embedding <=> $1
         limit $2
         """,
@@ -97,7 +101,7 @@ async def keyword_candidates(
     rows = await conn.fetch(
         f"""
         select a.id from public.articles a
-        where {' and '.join(term_sql)} {where}
+        where {' and '.join(term_sql)} and {VISIBLE} {where}
         order by a.published_at desc
         limit $1
         """,
@@ -143,7 +147,7 @@ async def find_related(
         f"""
         select {columns}, 1 - (a.embedding <=> $1) as similarity
         from {from_sql}
-        where a.id <> $2 and a.embedding is not null and {INFORMATIVE}
+        where a.id <> $2 and a.embedding is not null and {INFORMATIVE} and {VISIBLE}
           and a.published_at between $3::timestamptz - make_interval(days => $4)
                                  and $3::timestamptz + make_interval(days => $4)
           and 1 - (a.embedding <=> $1) >= $5

@@ -1,0 +1,234 @@
+{
+  "db": {
+    "total": 1681,
+    "by_language": {
+      "zh": 1130,
+      "en": 551
+    },
+    "by_status": {
+      "pending": 1628,
+      "done": 53
+    },
+    "per_source": [
+      {
+        "name": "自由時報",
+        "language": "zh",
+        "n": 326,
+        "with_desc": 326
+      },
+      {
+        "name": "中央社",
+        "language": "zh",
+        "n": 218,
+        "with_desc": 218
+      },
+      {
+        "name": "ETtoday",
+        "language": "zh",
+        "n": 150,
+        "with_desc": 150
+      },
+      {
+        "name": "Taipei Times",
+        "language": "en",
+        "n": 138,
+        "with_desc": 0
+      },
+      {
+        "name": "風傳媒",
+        "language": "zh",
+        "n": 110,
+        "with_desc": 110
+      },
+      {
+        "name": "BBC News",
+        "language": "en",
+        "n": 98,
+        "with_desc": 98
+      },
+      {
+        "name": "CNBC",
+        "language": "en",
+        "n": 88,
+        "with_desc": 88
+      },
+      {
+        "name": "Al Jazeera",
+        "language": "en",
+        "n": 75,
+        "with_desc": 75
+      },
+      {
+        "name": "公視新聞",
+        "language": "zh",
+        "n": 75,
+        "with_desc": 75
+      },
+      {
+        "name": "iThome",
+        "language": "zh",
+        "n": 72,
+        "with_desc": 72
+      },
+      {
+        "name": "DW 中文",
+        "language": "zh",
+        "n": 62,
+        "with_desc": 62
+      },
+      {
+        "name": "經濟日報",
+        "language": "zh",
+        "n": 60,
+        "with_desc": 60
+      },
+      {
+        "name": "BBC 中文",
+        "language": "zh",
+        "n": 57,
+        "with_desc": 57
+      },
+      {
+        "name": "TechCrunch",
+        "language": "en",
+        "n": 49,
+        "with_desc": 49
+      },
+      {
+        "name": "The Guardian",
+        "language": "en",
+        "n": 43,
+        "with_desc": 43
+      },
+      {
+        "name": "The Verge",
+        "language": "en",
+        "n": 30,
+        "with_desc": 30
+      },
+      {
+        "name": "NPR",
+        "language": "en",
+        "n": 30,
+        "with_desc": 30
+      }
+    ],
+    "summarized": 53,
+    "fulltext_rate": 0.9245283018867925,
+    "first_fetch": "2026-12-06 03:23:06.734523+00:00",
+    "last_fetch": "2026-12-12 03:53:04.089601+00:00",
+    "last_24h": 1082,
+    "db_mb": 38.09929180145264,
+    "articles_mb": 26.1484375,
+    "bytes_per_article": 16310.900654372397,
+    "comparisons": 4
+  },
+  "ingest_runs": [
+    {
+      "id": 1,
+      "trigger": "manual",
+      "status": "success",
+      "started_at": "2026-12-06 03:22:52.960105+00:00",
+      "seconds": 14.501213,
+      "fetched": 665,
+      "inserted": 599,
+      "duplicates": 14,
+      "too_old": 52,
+      "sources": 23,
+      "sources_failed": 0,
+      "failed": []
+    },
+    {
+      "id": 2,
+      "trigger": "manual",
+      "status": "success",
+      "started_at": "2026-12-06 03:23:19.480297+00:00",
+      "seconds": 9.03185,
+      "fetched": 620,
+      "inserted": 0,
+      "duplicates": 568,
+      "too_old": 52,
+      "sources": 23,
+      "sources_failed": 1,
+      "failed": [
+        "https://www.taipeitimes.com/xml/index.rss"
+      ]
+    },
+    {
+      "id": 3,
+      "trigger": "cron",
+      "status": "success",
+      "started_at": "2026-12-11 07:26:53.096870+00:00",
+      "seconds": 18.411036,
+      "fetched": 686,
+      "inserted": 620,
+      "duplicates": 22,
+      "too_old": 44,
+      "sources": 23,
+      "sources_failed": 1,
+      "failed": [
+        "https://www.theguardian.com/world/rss"
+      ]
+    },
+    {
+      "id": 4,
+      "trigger": "cron",
+      "status": "success",
+      "started_at": "2026-12-12 03:52:52.318192+00:00",
+      "seconds": 12.228788,
+      "fetched": 636,
+      "inserted": 462,
+      "duplicates": 132,
+      "too_old": 42,
+      "sources": 23,
+      "sources_failed": 1,
+      "failed": [
+        "https://www.theguardian.com/world/rss"
+      ]
+    }
+  ],
+  "latency": [
+    {
+      "name": "新聞列表",
+      "path": "/api/articles?limit=20",
+      "median_s": 0.2808264999998755,
+      "max_s": 0.8806745000001683
+    },
+    {
+      "name": "文章詳情",
+      "path": "/api/articles/ce4c88c0-8a2c-44b9-a277-c4d89e835c33",
+      "median_s": 0.19652799999994386,
+      "max_s": 0.22623470000007728
+    },
+    {
+      "name": "相關報導",
+      "path": "/api/articles/ce4c88c0-8a2c-44b9-a277-c4d89e835c33/related",
+      "median_s": 0.21323369999981878,
+      "max_s": 0.22013409999999567
+    },
+    {
+      "name": "關鍵字搜尋",
+      "path": "/api/search?q=台積電&mode=keyword",
+      "median_s": 0.2665655999999217,
+      "max_s": 0.5259423000002243
+    },
+    {
+      "name": "語意搜尋",
+      "path": "/api/search?q=台積電美國設廠&mode=semantic",
+      "median_s": 0.47250369999983377,
+      "max_s": 0.553841200000079
+    },
+    {
+      "name": "混合搜尋",
+      "path": "/api/search?q=台積電美國設廠&mode=hybrid",
+      "median_s": 0.5696874000000207,
+      "max_s": 0.6076342999999724
+    },
+    {
+      "name": "多方比較（已存結果）",
+      "path": "/api/articles/c6ef3496-ebca-4f6c-8eaf-d53bc565abf2/compare",
+      "median_s": 0.2439140999999836,
+      "max_s": 0.2518491000000722
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "e056dbeb-4147-480b-b295-ba135fa5fa3d": {
+    "unsupported_claims": [],
+    "missing_key_info": [
+      "營收成長主要來自AIoT智慧安防、影像辨識及無人機相關專案的認列與出貨",
+      "非紅供應鏈需求與國際認證已成為拓展歐美市場的關鍵門檻",
+      "既有北美寬頻通訊設備業務維持穩定，提供營運支撐"
+    ],
+    "faithfulness": 5,
+    "coverage": 4,
+    "neutrality": 5,
+    "language": 5,
+    "category_ok": true,
+    "correct_category": "business",
+    "comment": "摘要與重點的數字和事實皆與原文相符，涵蓋合作布局、產業數據及營收表現，但未交代營收成長動能與非紅供應鏈的背景。",
+    "had_fulltext": true
+  },
+  "e800572e-0ab5-45a2-adde-a98ee048382f": {
+    "unsupported_claims": [],
+    "missing_key_info": [
+      "黃仁勳曾因婚外情辭去執行長職務，11天後復職",
+      "這是黃仁勳一週多內第三次接受國會質詢，且議員表示他及其他輝達人員將再赴國會作證",
+      "輝達股價週五跌破去年11月黃仁勳辭職時的低點",
+      "國會議員考慮明年對輝達董事會發出傳票"
+    ],
+    "faithfulness": 5,
+    "coverage": 4,
+    "neutrality": 5,
+    "language": 5,
+    "category_ok": true,
+    "correct_category": "technology",
+    "comment": "摘要與重點均忠實於原文，涵蓋銷售模式改革、道歉與兩黨批評等核心內容，但漏掉黃仁勳辭職後復職、股價下跌及後續傳票等背景資訊。",
+    "had_fulltext": true
+  },
+  "5a3a1bd4-df29-4d17-ad33-abaa53f0d42c": {
+    "unsupported_claims": [],
+    "missing_key_info": [
+      "雷克斯漢姆入主後改善球場設施、強化陣容、投資青訓及女子足球，並以紀錄片推廣球隊故事",
+      "萊恩雷諾斯2021年表示希望擴大雷克斯漢姆全球影響力的說法"
+    ],
+    "faithfulness": 5,
+    "coverage": 4,
+    "neutrality": 5,
+    "language": 5,
+    "category_ok": true,
+    "correct_category": "sports",
+    "comment": "摘要與重點皆忠實呈現原文核心內容，數字與人名正確；僅略去雷克斯漢姆具體經營措施等次要細節。",
+    "had_fulltext": true
+  },
+  "0884984a-3683-41ab-a69e-257a216095a9": {
+    "unsupported_claims": [],
+    "missing_key_info": [
+      "八家新創團隊名稱（蔚流生物、碳矽電子、光濟科技等）未列出"
+    ],
+    "faithfulness": 5,
+    "coverage": 4,
+    "neutrality": 5,
+    "language": 5,
+    "category_ok": true,
+    "correct_category": "business",
+    "comment": "摘要與重點忠實涵蓋時間地點、沙畫表演、新創展覽與頒獎等核心資訊，僅省略新創團隊名稱，整體精簡準確。",
+    "had_fulltext": true
+  },
+  "ce4c88c0-8a2c-44b9-a277-c4d89e835c33": {
+    "unsupported_claims": [],
+    "missing_key_info": [
+      "摘要本文未提及主辦方提醒跑者熱身、量力而為（重點有提）",
+      "摘要本文未提及約4千名選手參賽（重點有提）"
+    ],
+    "faithfulness": 5,
+    "coverage": 4,
+    "neutrality": 5,
+    "language": 5,
+    "category_ok": true,
+    "correct_category": "society",
+    "comment": "摘要與重點皆忠實於原文、無捏造，重點補足參賽人數與主辦方提醒，摘要本文略簡但核心事件完整。",
+    "had_fulltext": true
+  },
+  "c21cf294-9a3b-429b-b8c1-da0c2079cb7c": {
+    "unsupported_claims": [
+      "摘要稱 Anthropic 的研究「引發比特幣與科技股波動」，原文只把市場波動與量子威脅的疑問並列，並未明確說是 Anthropic 研究造成波動。",
+      "摘要用「破解」描述理論捷徑，原文僅稱為處理該數學問題的理論捷徑（tackling the math），用詞略為誇大。"
+    ],
+    "missing_key_info": [
+      "量子電腦原理（量子位元、疊加、干涉）及錯誤控制的工程挑戰",
+      "量子電腦可能威脅 RSA 加密與比特幣數位簽章的機制",
+      "Valory 技術長 Galindo 指出目前尚無能破解加密的量子電腦，專家預估時程為 5 至 10 年或 20 至 30 年",
+      "NSA 等機構聯合聲明稱 AI 已解決數學難題；Anthropic 與 OpenAI 表示，官員指的是兩家公司私下分享的現行密碼弱點，與已發表的量子研究無關",
+      "Palo Alto Networks 執行長將密碼更新比喻為 Y2K 事件"
+    ],
+    "faithfulness": 4,
+    "coverage": 3,
+    "neutrality": 5,
+    "language": 5,
+    "category_ok": true,
+    "correct_category": "technology",
+    "comment": "重點大致忠實且語句通順，但摘要將市場波動歸因於 Anthropic 研究的因果推論缺乏原文依據，並遺漏量子運算原理、威脅時程與 AI 發現現行密碼弱點等重要脈絡。",
+    "had_fulltext": true
+  },
+  "bef49a3e-0730-4f34-85da-b49f3837e341": {
+    "unsupported_claims": [
+      "摘要稱兩座博物館皆「以火為主題」，標題僅將火與兩座博物館並列，未明確說明兩館都是以火為主題的博物館，屬合理推論但略超出原文"
+    ],
+    "missing_key_info": [],
+    "faithfulness": 4,
+    "coverage": 5,
+    "neutrality": 5,
+    "language": 5,
+    "category_ok": true,
+    "correct_category": "lifestyle",
+    "comment": "摘要忠實反映標題內容並坦承資訊有限，僅「兩館皆以火為主題」一說略為推論，分類為生活旅遊合理。",
+    "had_fulltext": false
+  },
+  "885b1558-4933-4a79-a486-dc08f11e6e0f": {
+    "unsupported_claims": [],
+    "missing_key_info": [
+      "明年財務計畫尚由總部審核，未公布具體營收預估",
+      "酒店商場營運及松菸展覽使活動日與非活動日人流差距不大"
+    ],
+    "faithfulness": 5,
+    "coverage": 4,
+    "neutrality": 5,
+    "language": 5,
+    "category_ok": true,
+    "correct_category": "business",
+    "comment": "摘要與重點忠實涵蓋開幕、人流預估、財務自償性、使用率與市府安全措施等核心資訊，僅略去財務計畫未核定及人流差距等次要細節。",
+    "had_fulltext": true
+  },
+  "e48b926e-90d4-4aca-b081-eb8e37655589": {
+    "unsupported_claims": [],
+    "missing_key_info": [
+      "吳靜怡指控有大量側翼帳號帶風向，影射捲毛、葛瑞絲，並稱此次與「紅錢」有關，自己只是比對方有名才遭波及",
+      "吳靜怡認為柯昱安從不親綠，在柯文哲團隊時期就專門打綠，八炯將他形容為「親綠網紅私下反綠」是嚴重錯誤",
+      "吳靜怡稱四叉貓曾告知攻擊她的網軍就是柯昱安，並批評柯昱安口蜜腹劍",
+      "柯昱安在節目中否認收紅錢、否認製作反綠影片，稱公司有員工瞞著他承接周曉雲相關業務",
+      "柯昱安說款項以「緣起建設」名義匯入，他誤以為是一般商業合作，坦承公司治理疏失",
+      "柯昱安已解僱該員工，司法程序結束後將停止政治公關公司營運，專心經營YouTube頻道"
+    ],
+    "faithfulness": 5,
+    "coverage": 2,
+    "neutrality": 5,
+    "language": 5,
+    "category_ok": true,
+    "correct_category": "politics",
+    "comment": "摘要與重點內容忠實、用語通順，但僅涵蓋導言，遺漏吳靜怡對柯昱安的指控，以及柯昱安對紅錢金流的回應等核心內容。",
+    "had_fulltext": true
+  },
+  "90389a9f-2b3f-42ea-8a25-c78895de5910": {
+    "unsupported_claims": [],
+    "missing_key_info": [
+      "死者身分為長年在該中心擔任志工的David Alston，以及其姨媽的描述",
+      "NBC報導宣言帶有卍字並針對黑人、穆斯林與猶太人",
+      "影片以第一人稱射擊遊戲視角呈現，警察局長稱「這不是遊戲」"
+    ],
+    "faithfulness": 5,
+    "coverage": 4,
+    "neutrality": 5,
+    "language": 5,
+    "category_ok": true,
+    "correct_category": "international",
+    "comment": "摘要與重點皆忠實於原文，涵蓋事件、槍手身分、證物與直播影片等主要內容，僅遺漏死者身分等細節。",
+    "had_fulltext": true
+  },
+  "c6ef3496-ebca-4f6c-8eaf-d53bc565abf2": {
+    "unsupported_claims": [],
+    "missing_key_info": [
+      "這是黃仁勳一週多內第三度在國會受質詢",
+      "新措施將立即適用於提供給區域雲端業者的最新Vera Rubin系統",
+      "共和黨議員Fallon認為黃仁勳不應再擔任輝達執行長",
+      "商務部2024年已調查Megaspeed，輝達去年將其列入禁售名單",
+      "起訴書並未提及Alice Huang或指控她有不法行為"
+    ],
+    "faithfulness": 5,
+    "coverage": 4,
+    "neutrality": 5,
+    "language": 5,
+    "category_ok": true,
+    "correct_category": "technology",
+    "comment": "摘要與重點忠實呈現新防護措施、道歉與議員反應，無捏造內容；但遺漏第三度出席國會、Vera Rubin系統立即適用及起訴書未提及Alice Huang等細節。",
+    "had_fulltext": true
+  },
+  "1b95d820-b678-465e-baf3-bcc01ee5f87d": {
+    "unsupported_claims": [
+      "重點寫「超過100萬元部分享1.6%」，原文為「超過100萬元的存款金額亦可享1.6%利率優惠」，「部分」的解讀略為推論，原文並未明確說是超額部分"
+    ],
+    "missing_key_info": [
+      "將來銀行亦提供多元天期定存選擇"
+    ],
+    "faithfulness": 4,
+    "coverage": 5,
+    "neutrality": 5,
+    "language": 5,
+    "category_ok": true,
+    "correct_category": "business",
+    "comment": "摘要與重點的數字和細節大致準確、完整，只有1.6%利率適用範圍的措辭略帶推論，分類正確。",
+    "had_fulltext": true
+  },
+  "5279e56d-e753-4cce-a54b-2f52597e2fcd": {
+    "unsupported_claims": [],
+    "missing_key_info": [
+      "馬斯克10月25日同時表示SpaceX不會收購任何新型雲端服務商，並稱此舉「毫無意義」",
+      "摘要正文未提及馬斯克先前已預告新型雲端服務商恐面臨倒閉潮，此點僅見於重點",
+      "馬斯克所指公司除缺乏投資等級評級外，還包括「沒有其他主要收入來源」，摘要略作簡化"
+    ],
+    "faithfulness": 5,
+    "coverage": 4,
+    "neutrality": 5,
+    "language": 5,
+    "category_ok": true,
+    "correct_category": "business",
+    "comment": "摘要與重點忠實呈現馬斯克示警及Nscale困境的細節，僅略去SpaceX不收購新型雲端服務商的表態，整體品質良好。",
+    "had_fulltext": true
+  },
+  "3c3b12ad-d89d-4ace-ab64-c6980978355d": {
+    "unsupported_claims": [],
+    "missing_key_info": [],
+    "faithfulness": 5,
+    "coverage": 5,
+    "neutrality": 5,
+    "language": 5,
+    "category_ok": true,
+    "correct_category": "entertainment",
+    "comment": "摘要與重點忠實轉述標題與導言，沒有添加原文以外的資訊，用語通順；藝文展覽歸為娛樂類合理。",
+    "had_fulltext": false
+  },
+  "3b9c831a-79c5-447d-a1b8-4712d6c9533b": {
+    "unsupported_claims": [],
+    "missing_key_info": [
+      "原文提到國會才剛開始深入調查輝達，摘要與重點均未提及",
+      "原文指出投資人原本就對AI感到緊張，即使黃仁勳回任，股價回落也可能難以避免，摘要未提及",
+      "摘要本文未提及川普推動黃仁勳復職並居功一事，僅在重點中出現"
+    ],
+    "faithfulness": 5,
+    "coverage": 4,
+    "neutrality": 5,
+    "language": 5,
+    "category_ok": true,
+    "correct_category": "business",
+    "comment": "數字與事實都準確對應原文，重點涵蓋大部分要素，但遺漏了國會介入調查與AI市場整體疑慮的脈絡，摘要本文也略嫌簡短。",
+    "had_fulltext": true
+  },
+  "b0764dad-aea1-46ae-93d7-ad2db69e3cba": {
+    "unsupported_claims": [],
+    "missing_key_info": [
+      "擁核方指出馬政府時代三座核電廠運轉時核電占比一成多，即使重啟核二核三比例仍不足、難接軌國際",
+      "擁核方認為刪除非核家園字樣可避免未來施政矛盾"
+    ],
+    "faithfulness": 5,
+    "coverage": 4,
+    "neutrality": 5,
+    "language": 5,
+    "category_ok": true,
+    "correct_category": "politics",
+    "comment": "摘要與重點忠實呈現雙方論點且無捏造，僅略去擁核方關於核電占比與施政矛盾的論述，整體品質良好。",
+    "had_fulltext": true
+  },
+  "ac84ec90-68a8-4793-8589-58db91adde67": {
+    "unsupported_claims": [],
+    "missing_key_info": [
+      "未提及「巨型法案」原本打算納入的農業法案、聯邦航空總署（FAA）經費及延長 Fisa 監控計畫等內容",
+      "未提及法案通過前，參眾兩院共和黨領導層對法案範圍意見分歧",
+      "未提及民主黨 3 月時將同時掌控參眾兩院，並須與白宮協商長期撥款",
+      "未提及希夫對法案只是讓政府維持運作、且未表決結束伊朗戰爭表示失望"
+    ],
+    "faithfulness": 5,
+    "coverage": 4,
+    "neutrality": 5,
+    "language": 5,
+    "category_ok": true,
+    "correct_category": "international",
+    "comment": "摘要與重點皆忠實於原文，涵蓋表決結果、經費期限與伊朗條款等核心資訊，但對共和黨內部分歧、巨型法案內容及希夫的失望表態著墨較少。",
+    "had_fulltext": true
+  },
+  "15b4cedc-f5ce-4fba-a3ba-00371969d322": {
+    "unsupported_claims": [],
+    "missing_key_info": [
+      "中國外交部發言人毛寧回應，希望美方為中國公民提供安全友善的環境",
+      "曼達尼在案發約一星期後（12月2日）才首次公開回應，遭批評發聲太慢",
+      "17歲男童將以成年人身分受審，可能面臨終身監禁",
+      "案發後布朗克斯區地鐵站至少再發生兩宗持刀襲擊事件"
+    ],
+    "faithfulness": 5,
+    "coverage": 4,
+    "neutrality": 5,
+    "language": 5,
+    "category_ok": true,
+    "correct_category": "international",
+    "comment": "摘要與重點忠實準確、用語符合台灣習慣，涵蓋主要事件，但遺漏中方回應、曼達尼首次回應時間及17歲被告將以成人身分受審等細節。",
+    "had_fulltext": true
+  },
+  "9f1967e1-aa67-4324-a6d3-85b67af56504": {
+    "unsupported_claims": [],
+    "missing_key_info": [],
+    "faithfulness": 5,
+    "coverage": 5,
+    "neutrality": 5,
+    "language": 5,
+    "category_ok": true,
+    "correct_category": "international",
+    "comment": "摘要與重點忠實且完整轉述原文：州長宣布緊急狀態、攻擊經協調且由 AI 驅動、聯邦展開調查，用語通順中立；僅略去「攻擊促成調查」的因果連結，影響不大。",
+    "had_fulltext": true
+  },
+  "6e8f5482-b5c1-4e02-b2bd-1029f7bcbd2b": {
+    "unsupported_claims": [
+      "摘要與重點稱英國政府「緊急調查」：原文僅說內政部（Home Office）正在進行審查（review），並無「緊急」之說。",
+      "重點稱「據Wired報導，OpenAI證實奧特曼受影響並已更換護照」：原文未提及Wired，也無OpenAI證實；原文只說「據BBC了解」奧特曼已更換護照，且BBC仍在聯繫OpenAI請其回應。",
+      "重點稱「英國政府發言人表示…調查期間不便進一步評論」：原文無此發言人說法，屬捏造引述；原文是首相Andy Burnham稱此事「對英國安全有影響」，並指出外洩發生在英國境外。",
+      "重點將馬克宏、奧特曼歸為透過奈及利亞系統取得：原文只提到兩人的簽證申請遭公開，未明確說明經由奈及利亞系統取得。"
+    ],
+    "missing_key_info": [
+      "首相Andy Burnham表示此事「對英國安全有影響」，並指出外洩發生在英國境外。",
+      "美國國務院表示其護照與簽證系統未遭入侵。",
+      "斯里蘭卡正進行跨部門調查，並稱護照資料庫仍安全；迦納表示早已著手汰換舊簽證系統。",
+      "Zveare表示在某些情況下可核准或駁回簽證申請。",
+      "Zveare在倫敦Black Hat Europe資安會議發表研究前，先在部落格公開這些資料。",
+      "其他涉及名人包括拜登、希拉蕊、賀錦麗、比爾蓋茲與安潔莉娜裘莉。"
+    ],
+    "faithfulness": 2,
+    "coverage": 3,
+    "neutrality": 4,
+    "language": 5,
+    "category_ok": true,
+    "correct_category": "technology",
+    "comment": "主體事實大致正確，但捏造了Wired報導、OpenAI證實與英國政府發言人的引述，並誇大為「緊急調查」，忠實度明顯不足。",
+    "had_fulltext": true
+  }
+}

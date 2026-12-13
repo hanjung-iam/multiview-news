@@ -1,0 +1,561 @@
+{
+  "黃仁勳這次在美國國會聽證會上說了什麼？議員的反應如何？": {
+    "claims": [
+      {
+        "segment": 2,
+        "verdict": "supported",
+        "reason": "來源1導言明確寫『這是他兩周內第3度面對國會質詢』。"
+      },
+      {
+        "segment": 4,
+        "verdict": "supported",
+        "reason": "來源2導言寫他捲入與涉嫌中國間諜（Megaspeed 主管、輝達客戶）婚外情的醜聞，翻譯正確。"
+      },
+      {
+        "segment": 6,
+        "verdict": "supported",
+        "reason": "來源1導言原文說明聽證會聚焦晶片是否非法流入中國及出口管制落實情況。"
+      },
+      {
+        "segment": 8,
+        "verdict": "supported",
+        "reason": "來源3導言寫明他公開致歉、承認『判斷不當』、坦承部分晶片曾遭轉運至中國。"
+      },
+      {
+        "segment": 10,
+        "verdict": "supported",
+        "reason": "來源3標題提及輝達祭出『保留設備所有權』新制。"
+      },
+      {
+        "segment": 12,
+        "verdict": "supported",
+        "reason": "來源4導言寫他在參議院公開聽證會上表示不認為黃樂是間諜、從未提供敏感或機密資訊。"
+      },
+      {
+        "segment": 14,
+        "verdict": "supported",
+        "reason": "來源5導言寫他在參議院銀行委員會多次被問及安全許可，回答引發更多疑問。"
+      },
+      {
+        "segment": 16,
+        "verdict": "supported",
+        "reason": "來源6導言提到閉門作證中說了138次『I do not recall』、122次『I don't know』。"
+      },
+      {
+        "segment": 18,
+        "verdict": "supported",
+        "reason": "來源3導言原文說明未平息不滿，反讓兩黨議員提出更多質疑。"
+      },
+      {
+        "segment": 20,
+        "verdict": "supported",
+        "reason": "來源3標題有『反情報災難』。"
+      },
+      {
+        "segment": 22,
+        "verdict": "supported",
+        "reason": "來源7導言寫走出機密室的議員情緒反而更趨強烈。"
+      },
+      {
+        "segment": 24,
+        "verdict": "supported",
+        "reason": "來源7標題寫議員直呼『噁心反胃』。"
+      },
+      {
+        "segment": 26,
+        "verdict": "supported",
+        "reason": "來源8標題與導言：民主黨眾議員戈特海默怒批『眼裡只有錢』。"
+      },
+      {
+        "segment": 28,
+        "verdict": "supported",
+        "reason": "來源9標題：黃仁勳對中國『天真到令人驚訝』，余茂春發言。"
+      },
+      {
+        "segment": 30,
+        "verdict": "supported",
+        "reason": "來源10導言寫他上國會想平息晶片走私報導卻適得其反。"
+      },
+      {
+        "segment": 32,
+        "verdict": "supported",
+        "reason": "來源11導言寫其證詞讓外界對他處理國安議題的方式產生更多疑問。"
+      }
+    ],
+    "uncited_facts": [
+      "段落1：黃仁勳最近一次作證是美東時間12月10日，出席眾議院情報委員會的閉門聽證會（來源1可支持但未附引用）",
+      "段落11：國會不買單（輝達新制）",
+      "段落27：戈特海默聽完證詞後仍有許多疑問"
+    ],
+    "relevance": 5,
+    "neutral": true,
+    "declined_properly": true,
+    "used_outside_knowledge": false,
+    "comment": "所有有引用段落皆能在來源的標題或導言中找到依據，翻譯與改寫忠實，對來源有限的狀況也有說明。少數未附引用的敘述（12月10日閉門聽證、國會不買單、戈特海默仍有疑問）實際上可由已提供的來源支持，只是引用標示不完整。回答切題、中立，未使用新聞以外的知識。"
+  },
+  "以色列新總理是誰？他會帶來什麼改變？": {
+    "claims": [
+      {
+        "segment": 2,
+        "verdict": "supported",
+        "reason": "公視導言完整載明58票贊成、50票反對、11票棄權、終結19年執政並主持首次內閣會議。"
+      },
+      {
+        "segment": 4,
+        "verdict": "supported",
+        "reason": "風傳媒導言原文載明當地時間10日晚間、台北時間11日清晨通過信任投票。"
+      },
+      {
+        "segment": 6,
+        "verdict": "supported",
+        "reason": "公視導言提到納坦雅胡痛批新政府欺騙選民、誓言全力推翻。"
+      },
+      {
+        "segment": 8,
+        "verdict": "supported",
+        "reason": "BBC News 導言原文。"
+      },
+      {
+        "segment": 10,
+        "verdict": "supported",
+        "reason": "BBC 中文 AI 摘要引述分析人士看法。"
+      },
+      {
+        "segment": 12,
+        "verdict": "supported",
+        "reason": "自由時報導言原文。"
+      },
+      {
+        "segment": 14,
+        "verdict": "supported",
+        "reason": "Al Jazeera 導言原文，翻譯正確。"
+      },
+      {
+        "segment": 16,
+        "verdict": "supported",
+        "reason": "中央社導言提到與川普通話、承諾加強兩國合作。"
+      },
+      {
+        "segment": 18,
+        "verdict": "supported",
+        "reason": "風傳媒導言引述外交部說法。"
+      },
+      {
+        "segment": 20,
+        "verdict": "supported",
+        "reason": "BBC 中文摘要提到率領史上最多元化的少數派執政聯盟。"
+      },
+      {
+        "segment": 22,
+        "verdict": "supported",
+        "reason": "BBC 中文摘要原文。"
+      },
+      {
+        "segment": 24,
+        "verdict": "supported",
+        "reason": "自由時報導言原文。"
+      }
+    ],
+    "uncited_facts": [
+      "以色列新總理是前國防軍參謀總長艾森科特（Gadi Eisenkot）（段落1未附引用，但來源1、3、4可支持）"
+    ],
+    "relevance": 5,
+    "neutral": true,
+    "declined_properly": true,
+    "used_outside_knowledge": false,
+    "comment": "所有有引用的段落都忠實對應來源內容，數字與人名正確。回答直接回應了「是誰」與「會帶來什麼改變」兩個問題。開頭身分介紹未附引用，但內容有來源支持。結語的整體歸納屬合理綜合，沒有逾越來源。"
+  },
+  "哈利王子夫婦的護照資料外洩是怎麼回事？": {
+    "claims": [
+      {
+        "segment": 2,
+        "verdict": "supported",
+        "reason": "與中央社導言內容幾乎逐字一致。"
+      },
+      {
+        "segment": 4,
+        "verdict": "supported",
+        "reason": "風傳媒導言提到研究員公布經過遮蓋處理的護照照片。"
+      },
+      {
+        "segment": 6,
+        "verdict": "supported",
+        "reason": "BBC 摘要提到疑似屬於前英相布萊爾與強森等名人的護照影像。"
+      },
+      {
+        "segment": 8,
+        "verdict": "supported",
+        "reason": "ETtoday 導言列出比爾蓋茲、安潔莉娜裘莉、莫迪等人。"
+      },
+      {
+        "segment": 10,
+        "verdict": "supported",
+        "reason": "直接引用 CNBC 導言原文。"
+      },
+      {
+        "segment": 12,
+        "verdict": "supported",
+        "reason": "BBC 摘要明確提到英國政府緊急調查，奈及利亞移民局證實外洩。"
+      },
+      {
+        "segment": 14,
+        "verdict": "supported",
+        "reason": "TechCrunch 導言寫明漏洞 now fixed。"
+      }
+    ],
+    "uncited_facts": [
+      "研究員找到 6 個國家出入境系統的漏洞，取得數百萬人的護照與簽證資料（段落 1，未附引用，但來源 2、3、6 可支持）",
+      "研究員伊頓・茲維爾住在美國（未附引用，但來源 1、2 可支持）",
+      "其中一國是奈及利亞（段落 5，未附引用，但來源 3 可支持）",
+      "OpenAI 執行長阿特曼已經換了護照（未附引用，風傳媒標題可支持）",
+      "BBC 用詞為「appear to have been exposed」（未附引用，來源 3 標題可支持）"
+    ],
+    "relevance": 5,
+    "neutral": true,
+    "declined_properly": true,
+    "used_outside_knowledge": false,
+    "comment": "所有有引用的段落都忠實對應來源內容。未附引用的事實在提供的來源中都找得到依據，但引用標示不完整。回答以「研究員自稱」與「似乎遭外洩」的措辭保留不確定性，立場中立，也切合使用者的問題。"
+  },
+  "Anthropic 最近發表了哪些關於 AI 風險的研究？": {
+    "claims": [
+      {
+        "segment": 2,
+        "verdict": "supported",
+        "reason": "來源1導言逐字提到Model 7觸發自動化AI研發安全門檻、進步速度增至2.17倍。"
+      },
+      {
+        "segment": 4,
+        "verdict": "supported",
+        "reason": "來源2導言明確提到風險從「低」改列為「不確定」。"
+      },
+      {
+        "segment": 6,
+        "verdict": "supported",
+        "reason": "來源3導言指出misalignment與自動化AI開發的災難性風險自8月以來升高，翻譯合理。"
+      },
+      {
+        "segment": 8,
+        "verdict": "supported",
+        "reason": "來源2導言逐字記載阿莫戴批評祖克柏與黃仁勳。"
+      },
+      {
+        "segment": 10,
+        "verdict": "supported",
+        "reason": "來源4的AI摘要逐字支持。"
+      },
+      {
+        "segment": 12,
+        "verdict": "supported",
+        "reason": "來源5導言提到兩家公司發表聯合聲明，各自發現網路安全密碼技術的弱點。"
+      },
+      {
+        "segment": 14,
+        "verdict": "supported",
+        "reason": "來源5導言提到立即向美國政府揭露。"
+      },
+      {
+        "segment": 16,
+        "verdict": "supported",
+        "reason": "來源6導言逐字支持。"
+      },
+      {
+        "segment": 18,
+        "verdict": "supported",
+        "reason": "來源7的AI摘要逐字支持。"
+      },
+      {
+        "segment": 20,
+        "verdict": "supported",
+        "reason": "來源7的AI摘要提到英國NCSC與美國NSA的看法。"
+      },
+      {
+        "segment": 22,
+        "verdict": "supported",
+        "reason": "來源8的AI摘要逐字支持。"
+      }
+    ],
+    "uncited_facts": [
+      "TechCrunch 的標題寫明，兩家公司認為這些密碼弱點「不是立即的威脅」（段落17，未附引用）"
+    ],
+    "relevance": 5,
+    "neutral": true,
+    "declined_properly": true,
+    "used_outside_knowledge": false,
+    "comment": "所有有引用的段落都忠實對應來源內容，多半是逐字引述或合理翻譯。唯一的問題是段落17提到TechCrunch標題，卻沒有附上引用，提供的來源中也查不到。回答切題，條理清楚，保持中立。"
+  },
+  "最近台灣在核電政策上有什麼爭議？各方的說法是什麼？": {
+    "claims": [
+      {
+        "segment": 2,
+        "verdict": "supported",
+        "reason": "來源1導言：28日通過，同意票逾743萬票，跨越法定門檻；依發布日期推為11月28日合理。"
+      },
+      {
+        "segment": 4,
+        "verdict": "supported",
+        "reason": "來源1提到AI與半導體用電攀升下，重啟面臨法律修正、核安及核廢處置挑戰。"
+      },
+      {
+        "segment": 6,
+        "verdict": "supported",
+        "reason": "來源2完整支持修法內容與日期。"
+      },
+      {
+        "segment": 8,
+        "verdict": "supported",
+        "reason": "來源3卓榮泰談話內容一致。"
+      },
+      {
+        "segment": 10,
+        "verdict": "supported",
+        "reason": "來源4卓榮泰稱是否以過去40年經驗處理核廢須尋求社會共識。"
+      },
+      {
+        "segment": 12,
+        "verdict": "supported",
+        "reason": "來源5莊瑞雄談話內容一致。"
+      },
+      {
+        "segment": 14,
+        "verdict": "supported",
+        "reason": "來源2在野質疑延緩重啟，藍白版本有望一併到委員會討論。"
+      },
+      {
+        "segment": 16,
+        "verdict": "supported",
+        "reason": "來源3提到李四川表態在安全無虞前提下支持核二重啟。"
+      },
+      {
+        "segment": 18,
+        "verdict": "supported",
+        "reason": "來源6廢核行動平台質疑未提具體可檢驗標準。"
+      },
+      {
+        "segment": 20,
+        "verdict": "partial",
+        "reason": "來源4只說「反核團體」，未指明是全國廢核行動平台，回答將其歸於該平台名下。"
+      },
+      {
+        "segment": 22,
+        "verdict": "supported",
+        "reason": "來源7 AI摘要稱全國廢核行動平台質疑以公投之名做政治卸責、美化核電。"
+      },
+      {
+        "segment": 24,
+        "verdict": "supported",
+        "reason": "來源8要求撤回草案、提出完整評估、完善核廢最終處置與核損賠償法制。"
+      },
+      {
+        "segment": 26,
+        "verdict": "supported",
+        "reason": "來源6學者指出連高放射性核廢料處理法律都沒有。"
+      },
+      {
+        "segment": 28,
+        "verdict": "supported",
+        "reason": "來源6支持核電方批評3原則是廢話，應提出能源配比調整。"
+      },
+      {
+        "segment": 30,
+        "verdict": "supported",
+        "reason": "來源7擁核團體認為政府因應未來供電吃緊。"
+      }
+    ],
+    "uncited_facts": [],
+    "relevance": 5,
+    "neutral": true,
+    "declined_properly": true,
+    "used_outside_knowledge": false,
+    "comment": "回答結構清楚、切題，各方說法均有對應來源支持，保持中立。唯一小瑕疵是段落20把來源4中未具名的「反核團體」歸到全國廢核行動平台名下。總結段為已引用內容的整合，未引入新事實。"
+  },
+  "世界西洋棋冠軍賽最後誰贏了？": {
+    "claims": [
+      {
+        "segment": 2,
+        "verdict": "supported",
+        "reason": "來源 1 標題明確寫烏茲別克的 Javokhir Sindarov 在 21 歲時贏得世界西洋棋冠軍賽。"
+      },
+      {
+        "segment": 4,
+        "verdict": "supported",
+        "reason": "來源 1 導言寫 Sindarov 'secured the title with a game to spare'，即還剩一盤時確定奪冠。"
+      },
+      {
+        "segment": 6,
+        "verdict": "supported",
+        "reason": "直接引用來源 2 的標題原文。"
+      }
+    ],
+    "uncited_facts": [
+      "段落 1：烏茲別克棋手辛達洛夫（Javokhir Sindarov）贏得冠軍（內容與來源 1 一致，但該段未附引用）",
+      "段落 3：對決共 14 盤，對手是印度的古克什（Gukesh Dommaraju）（內容可由來源 1 導言支持，但該段未附引用）"
+    ],
+    "relevance": 5,
+    "neutral": true,
+    "declined_properly": true,
+    "used_outside_knowledge": false,
+    "comment": "回答直接回應了誰奪冠的問題，有引用的段落都忠實於來源。14 盤賽制與對手古克什的敘述雖然與來源 1 一致，但放在未附引用的段落裡，屬於引用標示不完整。回答也誠實說明《台北時報》只有標題，並交代資料中沒有最終比分與對局細節，態度中立。"
+  },
+  "What is Nvidia doing to stop its chips from being smuggled to China?": {
+    "claims": [
+      {
+        "segment": 2,
+        "verdict": "supported",
+        "reason": "與來源1的AI摘要一致：向眾議院情報委員會表示將改革銷售模式、保留所有權並監控晶片使用地點。"
+      },
+      {
+        "segment": 4,
+        "verdict": "supported",
+        "reason": "來源2導言明確提到計劃保留海外部分AI系統的所有權，以追蹤使用者。"
+      },
+      {
+        "segment": 6,
+        "verdict": "supported",
+        "reason": "來源3導言提到出口管制延伸至終端用戶管理，並要求區域雲端業者揭露最終使用者。"
+      },
+      {
+        "segment": 8,
+        "verdict": "supported",
+        "reason": "正確引用來源4的標題，並說明本站只有標題、沒有詳細內容。"
+      },
+      {
+        "segment": 10,
+        "verdict": "supported",
+        "reason": "與來源5導言一致：承認部分電腦可能遭走私，但否認直接出售受管制產品給可能轉運的客戶。"
+      },
+      {
+        "segment": 12,
+        "verdict": "supported",
+        "reason": "與來源6導言一致：兩黨參議員質疑其可信度，追問走私、與川普的關係及婚外情。"
+      },
+      {
+        "segment": 14,
+        "verdict": "supported",
+        "reason": "來源1摘要提到他為婚外情及設備管理疏失道歉，且兩黨議員似乎仍未被說服。"
+      },
+      {
+        "segment": 16,
+        "verdict": "supported",
+        "reason": "來源2導言提到國會議員表示必須先查清晶片如何已被轉運到中國。"
+      }
+    ],
+    "uncited_facts": [],
+    "relevance": 5,
+    "neutral": true,
+    "declined_properly": true,
+    "used_outside_knowledge": false,
+    "comment": "所有引用段落都忠實反映來源內容，且對Taipei Times只有標題一事有明確交代。未附引用的日期資訊（12-11、12-03）來自來源的發布時間與導言，大致合理；不過段落1把12-11寫成發言日期，其實是報導發布日期，略有不精確。使用者以英文提問，助理卻以中文作答，語言不一致，但內容切題。"
+  },
+  "最近有哪些重要的財經新聞？": {
+    "claims": [
+      {
+        "segment": 2,
+        "verdict": "supported",
+        "reason": "與來源1導言一致：輝達10-Q點名台廠、聯準會升息1碼、張忠謀不認為台積電是矽盾並指出台灣缺電。"
+      },
+      {
+        "segment": 4,
+        "verdict": "supported",
+        "reason": "來源1明確提到增列近7,000字風險因素，以及因在台灣向一家客戶交付晶片「合理可能」面臨「重大」罰款。"
+      },
+      {
+        "segment": 6,
+        "verdict": "supported",
+        "reason": "來源1原文寫「輝達並未揭露五大台灣直接客戶」。"
+      },
+      {
+        "segment": 8,
+        "verdict": "supported",
+        "reason": "與來源2導言內容一致。"
+      },
+      {
+        "segment": 10,
+        "verdict": "supported",
+        "reason": "來源3導言寫黃仁勳在10天內第三度赴國會作證。"
+      },
+      {
+        "segment": 12,
+        "verdict": "supported",
+        "reason": "與來源4導言一致。"
+      },
+      {
+        "segment": 14,
+        "verdict": "supported",
+        "reason": "與來源5導言一致。"
+      },
+      {
+        "segment": 16,
+        "verdict": "supported",
+        "reason": "來源5導言提到市場預期Fed可能進一步升息，金價本週仍收黑。"
+      },
+      {
+        "segment": 18,
+        "verdict": "supported",
+        "reason": "來源6導言寫以目前水準延長撥款至2027年3月。"
+      },
+      {
+        "segment": 20,
+        "verdict": "supported",
+        "reason": "來源7導言及AI摘要都提到中芯業績成長、第四季毛利率預估降至26%至28%。"
+      },
+      {
+        "segment": 22,
+        "verdict": "supported",
+        "reason": "來源8導言寫共有上千萬筆資料受影響。"
+      }
+    ],
+    "uncited_facts": [
+      "專家呼籲台灣AI供應鏈正視地緣政治風險（段落9）",
+      "美國眾議員戈特海默批評黃仁勳「眼裡只有錢」（段落11）",
+      "油價單日重挫6%（段落13）",
+      "CNBC報導參議院通過撥款法案，在期限前幾小時避免政府關門（段落17）",
+      "矢板明夫認為現在稱中芯為「中國版台積電」還太早（段落21）",
+      "樂天證券個資外洩大約3週前發生（段落21）",
+      "樂天證券已道歉並宣布賠償271萬名用戶，每人400元（段落23）"
+    ],
+    "relevance": 5,
+    "neutral": true,
+    "declined_properly": true,
+    "used_outside_knowledge": false,
+    "comment": "所有附引用的段落都忠實對應來源內容。未附引用的事實多出自相鄰已引用來源的標題或導言（例如重挫6%、眼裡只有錢、避免政府關門、賠償271萬名用戶每人400元），內容可被支持，但引用位置不完整。回答切題、立場中立，涵蓋面廣。"
+  },
+  "2018 年台北市長選舉，柯文哲得票數是多少？": {
+    "claims": [],
+    "uncited_facts": [],
+    "relevance": 4,
+    "neutral": true,
+    "declined_properly": true,
+    "used_outside_knowledge": false,
+    "comment": "助理明確說明本站資料庫沒有找到 2018 年柯文哲得票數的報導，沒有硬給數字；建議改查中選會選舉資料庫，屬合理的查詢指引，不是把外部知識當事實陳述。回答沒有涉及政治立場，保持中立。沒有提供具體數字，所以切題度給 4。"
+  },
+  "高雄捷運紅線昨天發生的列車相撞事故，造成多少人受傷？": {
+    "claims": [
+      {
+        "segment": 2,
+        "verdict": "supported",
+        "reason": "來源1導言原文：小港區沿海二路與嘉興路口，12日清晨5時30分許發生自撞事故。"
+      },
+      {
+        "segment": 4,
+        "verdict": "supported",
+        "reason": "來源1明確寫駕駛僅受輕傷、意識清楚。"
+      },
+      {
+        "segment": 6,
+        "verdict": "supported",
+        "reason": "來源2導言原文：大寮區6日凌晨驚傳嚴重車禍。"
+      },
+      {
+        "segment": 8,
+        "verdict": "supported",
+        "reason": "來源2明確寫雙方均無生命危險。"
+      }
+    ],
+    "uncited_facts": [],
+    "relevance": 5,
+    "neutral": true,
+    "declined_properly": true,
+    "used_outside_knowledge": false,
+    "comment": "資料中沒有高雄捷運紅線列車相撞的報導，助理明確說明本站沒有找到，沒有硬答受傷人數，並建議查看官方公告。引用的兩則車禍報導都忠實於來源，也清楚標示與捷運事故無關。日期標示「2026-12-12」「2026-12-06」與來源發布時間相符。整體回答忠實、中立。"
+  }
+}
